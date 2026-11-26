@@ -65,6 +65,11 @@ Smaller conflicts with the MDA:
 - [ ] `TapSwipeInput.cs:41`
 - [ ] `CA1/accessibility-pass.md`: "STILL TODO"
 
+## Labs to return to
+
+- [ ] **Lab 10A screenshots** (Part C): wait until the game has enough assets to look its best. Quick to do once it's ready.
+- [ ] **Lab 10B** skipped: A/B critique, two revised assets, adaptive launcher icon, Pack 3 survey check.
+
 ## Moved to CA3
 
 - [ ] Fine tuning of values for player control, zombies, difficulty, etc

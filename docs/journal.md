@@ -274,3 +274,10 @@ Audio system.
 - 15 sound calls hooked into zombies, car, slow areas, pickups, coins, upgrades and the results panel. Shopping list and import settings in docs/audio.md.
 
 High score. Best distance is saved in PlayerPrefs (`highscore.distance`, HighScore.cs) at game over, and the results panel shows "Best 1234" or "New best!" through an optional Best Label on UI_ResultsMenu. Distance now only counts while playing, so the coast after a crash no longer adds to the score and the panel matches what was saved. level_gameOver logs `new_best`.
+
+26-11
+
+TODO Lab 10B skipped (A/B critique, revised assets, adaptive launcher icon, Pack 3 survey check). Return to it once the store assets exist.
+TODO Lab 10A screenshots not taken yet. The game doesn't have enough assets in to look its best, and the shots won't take long once it's ready for display (StoreShot + DebugShotButton, 4 to 6 shots at 9:16 or 16:9, crop the Development Build watermark).
+
+marking Tuesday 1st Dec as the "Asset Freeze". from this date on, there will be no new visuals (models, textures). This will leave enough time to tweak the game for performance, bugs, and to return to skipped lab steps.
