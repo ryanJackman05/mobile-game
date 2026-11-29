@@ -4,8 +4,14 @@ Remaining issues and missing features at the end of feature work (15-11-2026). C
 
 ## QA
 
-- Lab 8A QA tests: scenarios 1 and 2 throw strange console log exceptions. See [test-plan.md](docs/CA3/qa/test-plan.md).
-- Async Pack 3 (peer APK and survey, closes Sun 29 Nov 2026): [device-matrix.md](docs/CA3/qa/device-matrix.md) and [form-link.md](docs/CA3/qa/survey/form-link.md) are still placeholders.
+Deferred for now (29-11-2026). These are needed for the CA3 QA evidence pack.
+
+- Lab 8A QA tests: scenarios 1 and 2 throw strange console log exceptions and are marked "Pass ?". The errors look like Android/Samsung system logs and Unity's Play Asset Delivery check on a sideloaded APK, not game errors, but this isn't written up yet. See [test-plan.md](docs/CA3/qa/test-plan.md).
+- The test plan was run on 0.8.0 and needs re-running on the final build.
+- Async Pack 3 (peer APK and survey, closes Sun 29 Nov 2026): [device-matrix.md](docs/CA3/qa/device-matrix.md) and [form-link.md](docs/CA3/qa/survey/form-link.md) are still placeholders. form-link.md still has a `// TODO` and a `target-url` placeholder on the QR link.
+- The survey write-up isn't done: response count (need 10+), 5 to 8 insights, and the change made for each.
+- This file doesn't meet the CA3 bug list format yet. Entries need a severity, repro steps, resolution or workaround, and owner.
+- The performance page isn't a single sheet. It's missing SoC, RAM and battery health, the ARM64 APK size and a confirmed batch count (CA2 feedback).
 
 ## Gameplay
 

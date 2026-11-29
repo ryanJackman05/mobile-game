@@ -1,0 +1,110 @@
+# CA3 Action List
+
+Built 29-11-2026 from the CA3 spec, the CA2 marking feedback and the current project. Ordered by deadline. Items marked **(CA2)** were raised in the CA2 marking. KI links point to the matching entry in [KnownIssues.md](KnownIssues.md).
+
+**Key dates:** Survey closes Sun 29 Nov · Asset freeze Tue 1 Dec · Showcase Wed 2 Dec (Lab B) · Submission Sun 6 Dec, 23:59
+
+---
+
+## 1. Today (Sun 29 Nov): survey closes
+
+- [ ] Export the survey responses from the Microsoft Form (need **at least 10**). Chase peers now if short.
+- [ ] Fill in [device-matrix.md](docs/CA3/qa/device-matrix.md): SoC, RAM, Android, panel Hz, tier, owner and build for each tester. → [KI: QA](KnownIssues.md#qa)
+- [ ] Tidy [form-link.md](docs/CA3/qa/survey/form-link.md): remove the `// TODO`, list the form's fields and fix the QR link (`target-url` placeholder). → [KI: QA](KnownIssues.md#qa)
+
+## 2. Before asset freeze (Mon 30 Nov to Tue 1 Dec): gameplay and content
+
+The 40-mark section (A) wants a complete loop, a bug-free session, content variety and polish on feedback. These were the CA2 core-loop gaps.
+
+- [ ] Pick 5 to 8 survey insights and decide which changes to make **before** the freeze. The QA pack needs to show these were implemented.
+- [ ] **(CA2)** Death feedback: camera shake, a cause flash ("CRASHED" / "OVERRUN"), a crash sound or slow-mo during the 1.2s delay. Otherwise set the delay to 0. → [KI: Gameplay](KnownIssues.md#gameplay)
+- [ ] **(CA2)** Difficulty curve: ramp spawn rates (and maybe road width) with distance, and cap the speed ramp. → [KI: Gameplay](KnownIssues.md#gameplay)
+- [ ] **(CA2)** Jumps: implement `PlayerCarController.Jump` / `StopJump`, or formally cut them in the MDA and journal. → [KI: Gameplay](KnownIssues.md#gameplay)
+- [ ] **(CA2)** Chunk-based spawning: build a handful of hand-made chunks, or cut it and say why. → [KI: Gameplay](KnownIssues.md#gameplay)
+- [ ] Fuel meter: decide whether to build it or cut it, and record the decision. → [KI: Gameplay](KnownIssues.md#gameplay)
+- [ ] Open-road repair pickups (a "pickup only" obstacle prefab). → [KI: Gameplay](KnownIssues.md#gameplay)
+- [ ] Missing zombie SFX: Notice, Leap, Land, Claw, KnockedOff, RunOver. → [KI: Audio](KnownIssues.md#audio)
+- [ ] Lab 9A Part C materials and UI pass. → [KI: Art and UI](KnownIssues.md#art-and-ui)
+- [ ] Credit any new assets in [credits.md](docs/credits.md) as you add them.
+
+## 3. After the freeze (Tue 1 Dec to Wed 2 Dec): tuning, UX and device readiness
+
+- [ ] Tune player control, zombies and difficulty values (moved from CA2). → [KI: Gameplay](KnownIssues.md#gameplay)
+- [ ] Lab 6A Part E economy tuning: first upgrade inside 2 minutes. Steps are in the `// TODO s` block in `GameManager.cs`. → [KI: Gameplay](KnownIssues.md#gameplay)
+- [ ] **(CA2)** Volume settings UI: place `UI_VolumeSlider` (Music and SFX) in a settings menu. → [KI: Audio](KnownIssues.md#audio)
+- [ ] **(CA2)** Complete the accessibility pass ([accessibility-pass.md](docs/CA1/accessibility-pass.md)). It covers the spec's guardrails: touch targets of at least 48 dp, safe areas, readable fonts, no UI drift on rotation. → [KI: Art and UI](KnownIssues.md#art-and-ui)
+- [ ] Check that `TextScale` is on every TMP text, then remove the bare TODO. → [KI: Art and UI](KnownIssues.md#art-and-ui)
+- [ ] Add feedback to the performance mode toggle (toast or label change). → [KI: Art and UI](KnownIssues.md#art-and-ui)
+- [ ] Fix the health bar label string (`"${health}/${max}"` prints literally). → [KI: Art and UI](KnownIssues.md#art-and-ui)
+- [ ] Lifecycle check (spec guardrail): incoming call, notification shade and loss of focus during play, as well as Home/Back.
+
+## 4. Technical practices (CA2 feedback)
+
+- [ ] **(CA2)** Prewarm pools while the loader holds at 0.9 (`SceneLoader.cs` TODO). Show 0 `Instantiate` calls on the first `Game` frame in the profiler. → [KI: Code](KnownIssues.md#code)
+- [ ] **(CA2)** `GameState.Paused`: either use it from LifecycleGuard or remove it along with `GameManager.Pause()`. → [KI: Code](KnownIssues.md#code)
+- [ ] Resolve the `TapSwipeInput.cs` end-of-hold swipe question and remove the TODO. → [KI: Code](KnownIssues.md#code)
+- [ ] Check `ResetCar()` for a one-frame smear (teleport with interpolation on). Use `Rigidbody.position` if it smears. → [KI: Code](KnownIssues.md#code)
+- [ ] Turn off Adaptive Performance logging for the final build.
+- [x] **(CA2)** APKs in the repo: only the latest build for each CA is tracked (`RideOrDie-0.2.0.apk` for CA1, `RideOrDie-0.9.0-CA2.apk` for CA2). The other `releases/` APKs are ignored and stay on disk. Add the CA3 final APK the same way.
+- [ ] **(CA2)** Repo size: most of the history weight is profiler captures (`.data`, about 230 MB), thermal-soak zips (about 87 MB), a 46 MB logcat, zombie textures, and an older copy of the 0.2.0 APK. Shrinking it would mean rewriting history and force-pushing, so only do this deliberately.
+- [ ] Update the MDA one-pager: health is the fail condition and speed is a penalty only. Mark cut features. → [KI: Code](KnownIssues.md#code)
+
+## 5. Final build (target Wed 2 Dec, before the showcase)
+
+Build settings are yours to change. Claude won't edit them.
+
+- [ ] **Architecture:** `ProjectSettings` currently has `AndroidTargetArchitectures: 1` (ARMv7 only). The spec requires **ARM64** with IL2CPP (IL2CPP is already set). Check the build profile and tick ARM64.
+- [ ] Optional: set `productName` to "Ride or Die" (currently "Mobile Game"). The About screen already shows the title without this.
+- [x] **About / Build Info screen:** `BuildStamp` now shows the game title, version, build ID, **build date** and device. The date is written by `Assets/Editor/BuildDateStamp.cs` at build time.
+- [ ] Check that the About label is big enough for the extra lines (`BuildStamp` in the Game scene), then confirm in the next device build.
+- [ ] Bump `bundleVersion` to 1.0.0 and `versionCode`, release-sign the build and record its SHA256 hash and `dumpsys` version as in [builds.md](docs/CA3/qa/builds.md).
+- [ ] Lab 10A store screenshots (after the freeze, using StoreShot).
+- [ ] Lab 10B, if time allows: A/B critique, revised assets, adaptive icon.
+- [ ] **(CA2)** Tag the final commit, attach **the exact submitted APK** to the release, and check that the download works.
+
+## 6. Showcase (Wed 2 Dec)
+
+- [ ] 5 to 6 slides (PDF): hook/pitch, core loop, one polished lane/level, performance/thermals, 1 to 2 tough problems and their fixes, lessons learned.
+- [ ] Rehearse to 10 minutes plus 2 to 3 minutes of Q&A. Have a backup demo video ready in case the live demo fails.
+- [ ] Prepare the code walkthrough (good candidates: the pool, the zombie state machine, AudioManager, Awaitable loading).
+- [ ] Record the showcase: slides plus live demo plus code walkthrough, **20 minutes max**.
+- [ ] Record a gameplay capture: MP4, **90 seconds max**, one complete run.
+
+## 7. QA evidence pack (by Sun 6 Dec)
+
+*Deferred for now (29-11). Outstanding QA issues are recorded in [KI: QA](KnownIssues.md#qa).*
+
+- [ ] Re-run the [test plan](docs/CA3/qa/test-plan.md) on the **final build**: resume/background, no network, rotation, battery saver, low RAM, cold/warm start.
+- [ ] **(CA2)** Scenarios 1 and 2: explain the errors (the `AssetPackManager` ClassNotFound comes from Unity's Play Asset Delivery probe on a sideloaded APK, and the `ActivityManager` lines are Samsung system logs, not the game). Mark clear Pass/Fail instead of "Pass ?". → [KI: QA](KnownIssues.md#qa)
+- [ ] Bug list: give every entry in [KnownIssues.md](KnownIssues.md) a **severity, repro steps, resolution or workaround, and owner**, as the spec asks.
+- [ ] Survey write-up: response count, 5 to 8 insights, the change made for each, with before/after where possible.
+- [ ] **(CA2)** One-page performance sheet:
+  - [ ] Device SoC, RAM and battery health (missing in CA2)
+  - [ ] Average frame time (ms), 99th percentile, GC allocs per frame, memory footprint (PSS)
+  - [ ] Thermal soak notes on the final build
+  - [ ] APK size of the **ARM64 final build** (CA2 quoted an old ARM32 build)
+  - [ ] A confirmed batch / SetPass count (CA2 said it was uncertain)
+  - [ ] Before/after for each optimisation (Debug.Log GC fix, pool prewarm, frame cap)
+
+## 8. Reflective journal (by Sun 6 Dec)
+
+CA2 scored 4/10 here: "no structured reflection, no reflective model and no references". The current `journal.md` is about 2,600 words of lab diary. Keep that as an appendix and write a separate reflective piece.
+
+- [ ] Write **1,500 to 2,000 words** using a reflective model (e.g. Gibbs' cycle) and cite it.
+- [ ] Timeline of decisions: scope cuts (missions, zombie variants, speed power-up, menu stack, jumps or chunks), the lose-condition pivot, risks addressed.
+- [ ] 1 to 2 technical deep-dives (e.g. the zombie state machine and window attachment, pooling with pickups on obstacles, the FixedUpdate physics move, the Awaitable loader).
+- [ ] Performance story with before/after metrics.
+- [ ] **AI statement:** Claude Code helped with zombies, audio and bug fixing (per `credits.md`). Say what it did, where you corrected it and why.
+- [ ] Harvard references for external code, ideas and assets, including Unity docs and the reflective model.
+
+## 9. Admin, hygiene and submission (by Sun 6 Dec)
+
+- [ ] **(CA2)** Rewrite the README:
+  - [ ] Controls (touch and keyboard)
+  - [ ] Real build steps for this project (profile name, package ID, output path)
+  - [ ] Device targets (Samsung A13 as primary, plus peer devices)
+  - [x] AI note updated (ChatGPT and Claude Code, with what each was used for). Check it matches your memory of what you used, and make it consistent with the journal's AI statement.
+- [ ] Keystore: confirm no passwords are committed (`*.keystore` is ignored). Consider removing the keystore path from the README.
+- [ ] Build the submission folder layout: `/Builds/Final/RideOrDie.apk`, `/Docs/QA/`, `/Docs/Journal/`, `/Docs/Slides/`. Use the ZIP only, or also restructure `docs/`.
+- [ ] Clean up stray files: `replay_pid*.log`, old `Builds/` APKs and `_BackUpThisFolder` folders.
+- [ ] Run the spec's quick checklist (section 5) against the ZIP, then submit to Moodle.

@@ -66,5 +66,12 @@ Certificate fingerprints:
 --- 
 
 ### AI Assistance
-AI was not used to generate any code at the current build version of the game 0.2.0
-AI was used to generate a template Data Privacy Statement for CA1, which was mostly cut save for the top and bottom info segments.
+AI tools were used during development. I reviewed, tested on device and corrected all AI output, and I'm responsible for the code that ships. A fuller statement (where it helped, where I corrected it and why) is in the reflective journal.
+
+| Tool | Used for |
+|---|---|
+| ChatGPT | CA1 Data Privacy Statement template. Most of it was cut except the top and bottom info sections. |
+| Claude Code (Anthropic) | From mid-November (CA2 onwards): writing and debugging gameplay code, including the zombie state machine and car attachment, health, speed penalties and game over causes, repair pickups, the AudioManager and sound hooks, and the high score. Also bug fixing (e.g. physics moved to FixedUpdate, upgrade healing bug, telemetry coin count) and the About / Build Info screen. |
+| Claude Code (Anthropic) | Planning and documentation: reviewing TODOs, writing [priorities.md](docs/priorities.md), [KnownIssues.md](KnownIssues.md) and [ActionList.md](ActionList.md). |
+
+Assets are credited separately in [docs/credits.md](docs/credits.md).

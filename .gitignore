@@ -119,3 +119,6 @@ docs/CA2/baseline/thermal-soak/before.data
 docs/CA2/baseline/thermal-soak/after.data
 
 /Assets/PlayerPrefsEditor/
+# Generated at build time by Assets/Editor/BuildDateStamp.cs
+/Assets/Resources/build_date.txt
+/Assets/Resources/build_date.txt.meta
