@@ -1,6 +1,6 @@
 # Known Issues
 
-Remaining issues and missing features at the end of feature work (15-11-2026). Cut features (missions, unique zombie variants, speed power-up, menu stack) aren't listed. See [docs/priorities.md](docs/priorities.md) for the history.
+Remaining issues and missing features at the end of feature work (15-11-2026). Cut features (missions, unique zombie variants, speed power-up, menu stack, fuel meter) aren't listed. See [docs/priorities.md](docs/priorities.md) for the history.
 
 ## QA
 
@@ -20,7 +20,6 @@ Deferred for now (29-11-2026). These are needed for the CA3 QA evidence pack.
 - Repair pickups only appear on 3 obstacle types (gap1, ramp, ramp & container). There are no open-road pickups.
 - Jumps are not implemented. Ramps exist as obstacles, but there's no jump handling (`PlayerCarController.Jump` / `StopJump` are empty).
 - No difficulty curve beyond a constant speed ramp (+3 per minute, no cap). Spawn rates and road width don't change with difficulty.
-- Fuel meter (journal) not decided: neither built nor cut.
 - Values for player control, zombies and difficulty are not fine-tuned (moved to CA3).
 - Lab 6A Part E economy tuning (first upgrade inside 2 minutes) is not done. Steps are in the `// TODO s` block at the bottom of `GameManager.cs`.
 
@@ -44,3 +43,5 @@ Deferred for now (29-11-2026). These are needed for the CA3 QA evidence pack.
 - Pools aren't prewarmed while the loading screen holds at 90% (`SceneLoader.cs` TODO).
 - `TapSwipeInput.cs`: open question about removing swipe detection at the end of a hold (Lab 2A).
 - `ResetCar()` teleports through the transform while the Rigidbody is interpolated, which may show a one-frame smear on restart (not confirmed).
+- Pressing Play with the Game scene open (without Boot) throws a NullReferenceException in `GameManager.NewGame()` (`Wallet.wallet` is null), so Unity disables GameManager and nothing spawns. Builds are unaffected because Boot always loads first.
+- The player car is a box with low-friction capsule "wheels". It will be rebuilt on the PROMETEO Car Controller (see ActionList 2b).

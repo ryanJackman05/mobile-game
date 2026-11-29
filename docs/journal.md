@@ -208,8 +208,8 @@ Review of requirements for CA2 (not including Labs)
 TODO DONE (15-11) I will add a new graphics mode for best performance that caps at 30, at a slightly lower resolution
 TODO DONE (15-11) Move Upgrade button to MainMenu, make it upgrade player's health OR damage resistance, link player health to fail condition, and make zombies damage the car
 TODO SO Zombies - DONE (behaviour in, see 15-11; animations + tuning left)
-TODO Fuel Meter; new player lose condition. If fuel is not collected often enough, player car Die()
-TODO Fuel item and Repair kit item. (Repair kit DONE 15-11; fuel not decided)
+TODO CUT (29-11) Fuel Meter; new player lose condition. If fuel is not collected often enough, player car Die()
+TODO Fuel item and Repair kit item. (Repair kit DONE 15-11; fuel CUT 29-11)
 
 14-11
 

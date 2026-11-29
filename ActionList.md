@@ -6,9 +6,11 @@ Built 29-11-2026 from the CA3 spec, the CA2 marking feedback and the current pro
 
 ---
 
-## 1. Today (Sun 29 Nov): survey closes
+## 1. Survey (by Sun 6 Dec)
 
-- [ ] Export the survey responses from the Microsoft Form (need **at least 10**). Chase peers now if short.
+The Async Pack 3 survey isn't finished yet. It has no separate submission and feeds the CA3 QA pack, so it just needs to be done before Sunday.
+
+- [ ] Export the survey responses from the Microsoft Form (need **at least 10**). Chase peers if short.
 - [ ] Fill in [device-matrix.md](docs/CA3/qa/device-matrix.md): SoC, RAM, Android, panel Hz, tier, owner and build for each tester. → [KI: QA](KnownIssues.md#qa)
 - [ ] Tidy [form-link.md](docs/CA3/qa/survey/form-link.md): remove the `// TODO`, list the form's fields and fix the QR link (`target-url` placeholder). → [KI: QA](KnownIssues.md#qa)
 
@@ -21,11 +23,23 @@ The 40-mark section (A) wants a complete loop, a bug-free session, content varie
 - [ ] **(CA2)** Difficulty curve: ramp spawn rates (and maybe road width) with distance, and cap the speed ramp. → [KI: Gameplay](KnownIssues.md#gameplay)
 - [ ] **(CA2)** Jumps: implement `PlayerCarController.Jump` / `StopJump`, or formally cut them in the MDA and journal. → [KI: Gameplay](KnownIssues.md#gameplay)
 - [ ] **(CA2)** Chunk-based spawning: build a handful of hand-made chunks, or cut it and say why. → [KI: Gameplay](KnownIssues.md#gameplay)
-- [ ] Fuel meter: decide whether to build it or cut it, and record the decision. → [KI: Gameplay](KnownIssues.md#gameplay)
+- [x] Fuel meter: **cut** (29-11). Health stays the only fail condition. Mention the cut in the journal's timeline of decisions.
 - [ ] Open-road repair pickups (a "pickup only" obstacle prefab). → [KI: Gameplay](KnownIssues.md#gameplay)
 - [ ] Missing zombie SFX: Notice, Leap, Land, Claw, KnockedOff, RunOver. → [KI: Audio](KnownIssues.md#audio)
 - [ ] Lab 9A Part C materials and UI pass. → [KI: Art and UI](KnownIssues.md#art-and-ui)
 - [ ] Credit any new assets in [credits.md](docs/credits.md) as you add them.
+- [x] Asset cleanup (29-11): the three model `.zip` files, the old `zombie1` model and textures, two unused truck textures, and two leftover zombie models in the Game scene (one ran an Animator every frame) are removed. The `zombieNew` textures are the live zombie and stay.
+
+## 2b. Player car controller rework (HIGH PRIORITY: after the graphics pass, before tuning and playtesting)
+
+The current car is a rough box with low-friction capsule-collider "wheels". Replace it with the imported **PROMETEO Car Controller** package (WheelColliders).
+
+- [ ] Rebuild the player car on PROMETEO: truck model on its rig, WheelColliders, suspension and friction tuned for a straight-road runner.
+- [ ] Drive it from the existing inputs (touch hold left/right, keyboard) instead of PROMETEO's own input, keeping `currentTurn`.
+- [ ] Keep what hangs off the current car working: window triggers (FL/FR/BL/BR) for zombies, Front / FrontCrash / Top crash triggers, scrape detection and speed penalties, `ResetCar()`, the Overrun stall, health, haptics, engine and skid audio.
+- [ ] Reconcile with world scrolling: the world moves, not the car (`MoveWithWorld`), so the car's forward speed must stay pinned while the wheels handle steering and grip.
+- [ ] Re-check ramps, the flip detection and the "car bounces when reset while falling" fix with the new physics.
+- [ ] Profile it on device. WheelColliders cost more physics time than the current setup.
 
 ## 3. After the freeze (Tue 1 Dec to Wed 2 Dec): tuning, UX and device readiness
 
@@ -42,7 +56,9 @@ The 40-mark section (A) wants a complete loop, a bug-free session, content varie
 
 - [ ] **(CA2)** Prewarm pools while the loader holds at 0.9 (`SceneLoader.cs` TODO). Show 0 `Instantiate` calls on the first `Game` frame in the profiler. → [KI: Code](KnownIssues.md#code)
 - [ ] **(CA2)** `GameState.Paused`: either use it from LifecycleGuard or remove it along with `GameManager.Pause()`. → [KI: Code](KnownIssues.md#code)
+- [x] Playtest fix (29-11): press and hold now steers when the finger is held still. `TapSwipeInput` timed the hold with `Touch.time`, which only updates on touch movement. It now uses `InputState.currentTime`, and the per-frame `Debug.Log` is gone.
 - [ ] Resolve the `TapSwipeInput.cs` end-of-hold swipe question and remove the TODO. → [KI: Code](KnownIssues.md#code)
+- [ ] Pressing Play with the Game scene open disables `GameManager`: `NewGame()` uses `Wallet.wallet`, which only exists after Boot. Add a null guard, or always play from Boot. → [KI: Code](KnownIssues.md#code)
 - [ ] Check `ResetCar()` for a one-frame smear (teleport with interpolation on). Use `Rigidbody.position` if it smears. → [KI: Code](KnownIssues.md#code)
 - [ ] Turn off Adaptive Performance logging for the final build.
 - [x] **(CA2)** APKs in the repo: only the latest build for each CA is tracked (`RideOrDie-0.2.0.apk` for CA1, `RideOrDie-0.9.0-CA2.apk` for CA2). The other `releases/` APKs are ignored and stay on disk. Add the CA3 final APK the same way.
