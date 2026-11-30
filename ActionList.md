@@ -125,3 +125,10 @@ CA2 scored 4/10 here: "no structured reflection, no reflective model and no refe
 - [ ] Build the submission folder layout: `/Builds/Final/RideOrDie.apk`, `/Docs/QA/`, `/Docs/Journal/`, `/Docs/Slides/`. Use the ZIP only, or also restructure `docs/`.
 - [ ] Clean up stray files: `replay_pid*.log`, old `Builds/` APKs and `_BackUpThisFolder` folders.
 - [ ] Run the spec's quick checklist (section 5) against the ZIP, then submit to Moodle.
+
+## 10. Low priority: last step if time allows
+
+- [ ] **Network permission in the privacy statement.** The build requests `android.permission.INTERNET`. In CA1 this couldn't be removed because a package depends on it. [privacy-statement.md](docs/CA1/privacy-statement.md) lists it as "used by Analyser and Unity Web Request libraries" and says the game never connects.
+  - [ ] First choice: remove the permission. Find which package adds it (likely the `unitywebrequest` module, analytics or Adaptive Performance), remove or disable it, rebuild, and confirm with `adb shell dumpsys package com.ryanJackman.coolMobileGame | findstr permission`. Removal may mean changing the manifest or package setup, which counts as build settings, so you do this part yourself.
+  - [ ] Otherwise: state the network permissions clearly in the privacy statement. Say INTERNET is requested by an engine package, no data leaves the device, and telemetry is written to a local file only. Also explain or remove the `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` "unknown permission" (it's added automatically by AndroidX on newer target SDKs).
+  - [ ] Update the store data-safety notes in `docs/store/` to match.
