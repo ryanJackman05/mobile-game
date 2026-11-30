@@ -27,6 +27,7 @@ The 40-mark section (A) wants a complete loop, a bug-free session, content varie
 - [ ] Open-road repair pickups (a "pickup only" obstacle prefab). → [KI: Gameplay](KnownIssues.md#gameplay)
 - [ ] Missing zombie SFX: Notice, Leap, Land, Claw, KnockedOff, RunOver. → [KI: Audio](KnownIssues.md#audio)
 - [ ] Lab 9A Part C materials and UI pass. → [KI: Art and UI](KnownIssues.md#art-and-ui)
+- [ ] Find the art in [docs/art.md](docs/art.md), starting with the **Must** rows: obstacle replacements, then the rural biome (grass, trees, hedges, guard rails, signs, sky).
 - [ ] Credit any new assets in [credits.md](docs/credits.md) as you add them.
 - [x] Asset cleanup (29-11): the three model `.zip` files, the old `zombie1` model and textures, two unused truck textures, and two leftover zombie models in the Game scene (one ran an Animator every frame) are removed. The `zombieNew` textures are the live zombie and stay.
 
