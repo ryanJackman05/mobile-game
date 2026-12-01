@@ -73,9 +73,9 @@ public class GameManager : MonoBehaviour
         // randomise spawning type/num based on difficulty
         
         zombieDistance += dist;
-        if(zombieDistance <= 0) SpawnZombie();
+        if(zombieDistance <= 0 && !BiomeManager.SpawnsBlocked) SpawnZombie(); // no spawns inside the biome-switch tunnel
         obstacleDistance += dist;
-        if(obstacleDistance <= 0) SpawnObstacle();
+        if(obstacleDistance <= 0 && !BiomeManager.SpawnsBlocked) SpawnObstacle();
 
         if (state == GameState.Playing) currentDistance -= dist; // the coast after a crash doesn't count, so the score matches the saved best
         if (state == GameState.Playing) // during GameOver the SlowDown routine owns currentSpeed

@@ -15,6 +15,19 @@ public class ScrollWithWorld : MonoBehaviour
         scrollMult = Vector2.up / _renderer.material.mainTextureScale.y;
     }
 
+    // Swap the texture set (biome switch) without a jump: the scroll offset carries over.
+    public void SetMaterial(Material next)
+    {
+        if (next == null || next == material || _renderer == null) return;
+        var old = _renderer.material;
+        Vector2 offset = old.mainTextureOffset;
+        material = next;
+        _renderer.material = Instantiate(next);
+        _renderer.material.mainTextureOffset = offset;
+        scrollMult = Vector2.up / _renderer.material.mainTextureScale.y;
+        Destroy(old);
+    }
+
     // Update is called once per frame
     void Update()
     {

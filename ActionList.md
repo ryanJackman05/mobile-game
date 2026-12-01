@@ -22,6 +22,7 @@ The 40-mark section (A) wants a complete loop, a bug-free session, content varie
 - [ ] **(CA2)** Death feedback: camera shake, a cause flash ("CRASHED" / "OVERRUN"), a crash sound or slow-mo during the 1.2s delay. Otherwise set the delay to 0. → [KI: Gameplay](KnownIssues.md#gameplay)
 - [ ] **(CA2)** Difficulty curve: ramp spawn rates (and maybe road width) with distance, and cap the speed ramp. → [KI: Gameplay](KnownIssues.md#gameplay)
 - [ ] **(CA2)** Jumps: implement `PlayerCarController.Jump` / `StopJump`, or formally cut them in the MDA and journal. → [KI: Gameplay](KnownIssues.md#gameplay)
+- [x] Biome switch (01-12): desert and rural alternate every 1500 m through a tunnel hill (BiomeManager); see journal.
 - [ ] **(CA2)** Chunk-based spawning: build a handful of hand-made chunks, or cut it and say why. → [KI: Gameplay](KnownIssues.md#gameplay)
 - [x] Fuel meter: **cut** (29-11). Health stays the only fail condition. Mention the cut in the journal's timeline of decisions.
 - [ ] Open-road repair pickups (a "pickup only" obstacle prefab). → [KI: Gameplay](KnownIssues.md#gameplay)

@@ -4,6 +4,7 @@ using UnityEngine;
 // Spawns pooled scenery on both sides of the road from the current biome's bands (trees, rocks, guardrails, poles...).
 // Props scroll with MoveWithWorld and switch themselves off behind the camera, so the pools refill on their own.
 // Each new round clears the pools and pre-fills the visible stretch so the road never starts empty.
+// Pools are kept per biome, so switching back and forth (BiomeManager) reuses them instead of creating new ones.
 public class RoadsideSpawner : MonoBehaviour
 {
     [SerializeField] BiomeDefinition biome;
@@ -17,13 +18,16 @@ public class RoadsideSpawner : MonoBehaviour
         public float untilNext; // metres until the next spawn
     }
 
-    readonly List<BandState> bands = new();
+    readonly Dictionary<BiomeDefinition, List<BandState>> cache = new();
+    List<BandState> bands = new();
 
     public BiomeDefinition Biome => biome;
+    public bool Blocked { get; set; } // BiomeManager blocks spawning while the tunnel hill passes the spawn line
 
     void Start()
     {
         SetBiome(biome);
+        Prefill();
         if (GameManager.current != null) GameManager.current.StateChanged += OnStateChanged;
     }
 
@@ -41,21 +45,29 @@ public class RoadsideSpawner : MonoBehaviour
     public void SetBiome(BiomeDefinition next)
     {
         biome = next;
-        bands.Clear();
-        if (biome == null || biome.roadside == null) return;
-        foreach (var b in biome.roadside)
+        if (biome == null) { bands = new List<BandState>(); return; }
+        if (!cache.TryGetValue(biome, out bands))
         {
-            if (b.prefabs == null || b.prefabs.Length == 0) continue;
-            var pool = new Pool(b.prefabs);
-            pool.CreatePool(b.poolSize);
-            bands.Add(new BandState { band = b, pool = pool, untilNext = Random.Range(0f, b.spacing.y) });
+            bands = new List<BandState>();
+            if (biome.roadside != null)
+                foreach (var b in biome.roadside)
+                {
+                    if (b.prefabs == null || b.prefabs.Length == 0) continue;
+                    var pool = new Pool(b.prefabs);
+                    pool.CreatePool(b.poolSize);
+                    bands.Add(new BandState { band = b, pool = pool });
+                }
+            cache[biome] = bands;
         }
-        Prefill();
+        foreach (var s in bands) s.untilNext = Random.Range(0f, s.band.spacing.y);
     }
 
-    void Restart()
+    // Clear every biome's props and fill the road for a new round.
+    public void Restart()
     {
-        foreach (var s in bands) s.pool.Reset();
+        Blocked = false;
+        foreach (var list in cache.Values)
+            foreach (var s in list) s.pool.Reset();
         Prefill();
     }
 
@@ -79,7 +91,7 @@ public class RoadsideSpawner : MonoBehaviour
         {
             s.untilNext -= dist;
             if (s.untilNext > 0f) continue;
-            SpawnPair(s, spawnZ);
+            if (!Blocked) SpawnPair(s, spawnZ);
             s.untilNext += Random.Range(s.band.spacing.x, s.band.spacing.y);
         }
     }

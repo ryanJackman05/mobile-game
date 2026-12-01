@@ -3277,6 +3277,64 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -0.00002670288}
   m_SizeDelta: {x: 0, y: 40}
   m_Pivot: {x: 0.5, y: 1}
+--- !u!1 &481485150
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 481485152}
+  - component: {fileID: 481485151}
+  m_Layer: 0
+  m_Name: Biome Manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &481485151
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 481485150}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e56f60cd2b96e874791de06ba2c8c7e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BiomeManager
+  sequence:
+  - {fileID: 11400000, guid: a5eecbc25c4f327468ffabf56e3fdcb4, type: 2}
+  - {fileID: 11400000, guid: 810b2a8e3713ace4a95b5ec715ba233f, type: 2}
+  switchEvery: 1500
+  tunnelPrefab: {fileID: 9185513724570758732, guid: f132bfe28281a7645a0a438ba4428e60, type: 3}
+  roadside: {fileID: 1219912858}
+  ground: {fileID: 509199158}
+  road: {fileID: 116694961}
+  spawnZ: 80
+  hillNear: 100
+  hillFar: 100
+  entrance: 34
+  exit: 24
+  blendTime: 1.2
+--- !u!4 &481485152
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 481485150}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &485631576
 GameObject:
   m_ObjectHideFlags: 0
@@ -10814,3 +10872,4 @@ SceneRoots:
   - {fileID: 2032293199}
   - {fileID: 222261310}
   - {fileID: 1219912859}
+  - {fileID: 481485152}
