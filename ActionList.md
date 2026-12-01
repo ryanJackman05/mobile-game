@@ -29,6 +29,10 @@ The 40-mark section (A) wants a complete loop, a bug-free session, content varie
 - [ ] Lab 9A Part C materials and UI pass. → [KI: Art and UI](KnownIssues.md#art-and-ui)
 - [ ] Find the art in [docs/art.md](docs/art.md), starting with the **Must** rows: obstacle replacements, then the rural biome (grass, trees, hedges, guard rails, signs, sky).
 - [ ] Credit any new assets in [credits.md](docs/credits.md) as you add them.
+- [x] Asset import pass (01-12): glTFast added for the `.glb`/`.gltf` models, the barrier and rusty-car FBXs extracted, URP materials made for all props (`Assets/Materials/Props`), built-in shaders in the Asset Store packs converted to URP, Android texture caps set, and package sample scenes removed.
+- [x] Trees (01-12): switched to Free Trees (Darth_Artisan): 0.9–2k triangles each, one shared, darkened material. The Polygon Trees leafy trees (15k–90k triangles) are removed. Its rocks, shrubs, grass, `deadTree` / `dryBranches` and `dryFallenBranchesTree` stay.
+- [ ] Polygon Trees leftovers are still heavy. Use the lowest LOD for shrubs (`shrubL`, about 2.3k) and `dryFallenBranchesTree` (about 2.7k). Grass clumps are 3.4k each, so use them sparingly or skip them. Rocks are fine (about 400).
+- [ ] The glTF models (barn, police sign, ramp) keep their glTF shaders. Assign the URP materials in `Assets/Materials/Props` on their prefabs (glTFast ignores material remaps).
 - [x] Asset cleanup (29-11): the three model `.zip` files, the old `zombie1` model and textures, two unused truck textures, and two leftover zombie models in the Game scene (one ran an Animator every frame) are removed. The `zombieNew` textures are the live zombie and stay.
 
 ## 2b. Player car controller rework (HIGH PRIORITY: after the graphics pass, before tuning and playtesting)

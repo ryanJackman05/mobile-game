@@ -64,8 +64,8 @@ The look you described: green and grassy, few buildings, road furniture.
 ### Greenery (Must)
 | Item               | What to look for                                    | Notes                                                                | Have it? |
 |--------------------|-----------------------------------------------------|----------------------------------------------------------------------|----------|
-| Trees              | 3–4 deciduous tree variants (oak or beech shapes)   | Solid crowns or a few large leaf cards. **Not** dense alpha foliage. | Polygon Trees or Free Trees (larger whole segments, lumpier)        |
-| Distant tree line  | Low-poly tree clump, or a tree-line billboard strip | Fills the horizon cheaply                                            | Either Polygon Trees or sprites from treeline.png        |
+| Trees              | 3–4 deciduous tree variants (oak or beech shapes)   | Solid crowns or a few large leaf cards. **Not** dense alpha foliage. | Free Trees (Darth_Artisan): Oak, Poplar, Fir, Palm. 0.9–2k tris, one shared material, darkened. Polygon Trees leafy trees removed (too heavy). |
+| Distant tree line  | Low-poly tree clump, or a tree-line billboard strip | Fills the horizon cheaply                                            | Free Trees at larger scale, or sprites from treeline.png |
 | Hedgerows / bushes | Box hedge segments and round bushes                 | Hedges line both sides, so they're great for a rural feel            | no         |
 | Grass tufts        | A few small grass clumps                            | Only a few near the road. Skip them if they cost too much.           | no         |
 
@@ -80,7 +80,7 @@ The look you described: green and grassy, few buildings, road furniture.
 ### Buildings, kept few (Should)
 | Item             | What to look for                           | Notes                        | Have it? |
 |------------------|--------------------------------------------|------------------------------|----------|
-| Farmhouse        | Small cottage or farmhouse                 | 1–2 placed far from the road | yes         |
+| Farmhouse        | Small cottage or farmhouse                 | 1–2 placed far from the road | cut (01-12), can be replaced later |
 | Barn             | Barn and/or a grain silo                   | A strong rural silhouette    | yes         |
 | Small structures | Bus shelter, phone box, stone wall section | Roadside detail              |          |
 

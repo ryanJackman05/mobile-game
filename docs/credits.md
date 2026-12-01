@@ -88,8 +88,6 @@ https://opengameart.org/content/isometric-64x64-outside-tileset
 guardrail
 https://sketchfab.com/3d-models/guardrail-road-76e85683d30c4e6ba35da370467b7aa6
 
-farmhouse
-https://sketchfab.com/3d-models/farmhouse--low-poly-442eb96d05a24a3eb3325da990147264
 
 barn
 https://sketchfab.com/3d-models/barn-x8CkEHnQRAa3IlcNwe0yMOR7FKC
@@ -101,6 +99,7 @@ https://sketchfab.com/3d-models/police-road-closed-sign-7b5d49abae8442e2a2d5d9bb
 - Mobile Optimize-Free Low Poly Cars
 - UAA - City Props - Vehicles
 - Kyle's Rock Pack
-- Polygon Trees
+- Polygon Trees (rocks, shrubs, grass, dead trees only; leafy trees removed)
+- Free Trees (Darth_Artisan)
 
 ## Misc
