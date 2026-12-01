@@ -46,7 +46,8 @@ Suggestions from the import that aren't done yet. Most happen when the assets ar
 - [ ] Spawn roadside props through pools, like the telephone poles: one set per biome, with random scale (0.8–1.3×) and yaw so repeats aren't obvious.
 
 **Look and mood**
-- [ ] Skyboxes: the three 1k HDRIs (`goegap` desert, `soliltude` / `nqweba_dawn`) are imported but unused. Make skybox materials and assign one per biome.
+- [x] Skyboxes (01-12): panoramic materials made (`Materials/Sky`), desert `goegap` at 240° in Game and MainMenu, rural `soliltude` at 0° ready for the biome switch.
+- [ ] Later: swap the photo skyboxes for sky-only ones. The ground-level photos show seams and scenery that doesn't match the low-poly world. Options: Unity's Procedural skybox (no texture, cheap, easy to tint per biome), a simple gradient skybox shader, or sky-only HDRIs (cloud domes with no ground). Match the fog colour to the new horizon.
 - [ ] Fog: desert haze, and pale grey-green for the rural biome (you noted it should be an optional setting). Check the cost on the A13.
 - [ ] Horizon: `treeline.png` billboard strip behind the fog for the rural biome (2 triangles per tree line).
 - [ ] Re-check the Free Trees colour in the scene with fog and the sky, and nudge `Free_Tree.mat` if it's too bright or dark.

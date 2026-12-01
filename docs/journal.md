@@ -315,3 +315,10 @@ Obstacle rebuild (graphics pass, phase 1). Every obstacle now keeps its art unde
 - ramp: the upturned-car ramp is replaced by the wooden kicker ramp, and the slope collider is fitted under it. The ramp & container keeps the upturned car (it's distinct from the front, and it looks great).
 - New obstacles: the police "road closed" sign (narrow, like the old barrel wall) and two tyre stacks, built from just the stack mesh instead of the whole 8k-triangle tyre sheet.
 - Checked in Play mode: all six spawn and sit on the road at the right height, and there are no new errors.
+
+Sky and fog (graphics pass, phase 2).
+- Skyboxes from the Poly Haven HDRIs, moved to Textures/Sky, Android max 1024, panoramic skybox materials in Materials/Sky. The HDRIs are ground-level photos with real scenery below the horizon (a palace, a lake, a road), but the game only ever looks forward, so each sky is rotated to put its best part ahead: goegap at 240 degrees (open desert plain, distant mountains) and soliltude at 0 degrees (overcast, tree line) for the rural biome.
+- Ambient light switched from Skybox to Gradient (trilight), with colours sampled from the sky. The scenes had never had lighting baked, so Skybox ambient was still using Unity's default sky. Gradient needs no bake and can be changed at runtime when the biome switches.
+- Linear fog in the Game scene (start 30 m, end 110 m, sand-coloured haze) to fade objects in near the spawn distance (about 92 m from the camera).
+- Fog is optional: FogSetting (PlayerPrefs "fog", on by default) switches it off on scene load, with a "Fog" toggle on the main menu above High FPS Mode.
+- Found while testing: the gameplay camera is tilted down so far that the horizon is off screen, so the sky isn't visible during play. It only affects the ambient colours.
