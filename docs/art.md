@@ -32,78 +32,78 @@ A shopping list for the graphics pass, in the same style as [audio.md](audio.md)
 
 These replace the grey boxes. Keep the sizes close to the current prefabs so collisions and ramps still work.
 
-| Replaces                          | What to look for                                                         | Notes                                                                                 | Have it? |
-|-----------------------------------|--------------------------------------------------------------------------|---------------------------------------------------------------------------------------|----------|
-| `wall` (cube + barrels)           | Concrete jersey barrier / road block, or a row of oil drums              | Should read clearly as "can't pass"                                                   | jersey   |
-| `gap1` (two grey cubes)           | Two abandoned/wrecked cars with a gap between them                       | The single best fit for a zombie road. 2–3 car variants means it can be reused a lot. |  unity car package    |
-| `ramp` / `ramp & container` slope | Wooden ramp, dirt mound, or a car-transporter trailer with its ramp down | It must look like you can drive up it. The current slope is a grey cube.              |   yes       |
-| Slow areas                        | Oil slick decal, gravel patch, or puddle                                 | A flat decal or quad is enough                                                        |     no     |
-| Telephone pole (cubes)            | Wooden utility pole with a cross-arm                                     | Simple model, used in both biomes                                                     |    already detailed enough      |
+| Replaces                          | What to look for                                                         | Notes                                                                                 | Have it?                |
+|-----------------------------------|--------------------------------------------------------------------------|---------------------------------------------------------------------------------------|-------------------------|
+| `wall` (cube + barrels)           | Concrete jersey barrier / road block, or a row of oil drums              | Should read clearly as "can't pass"                                                   | jersey                  |
+| `gap1` (two grey cubes)           | Two abandoned/wrecked cars with a gap between them                       | The single best fit for a zombie road. 2–3 car variants means it can be reused a lot. | unity car package       |
+| `ramp` / `ramp & container` slope | Wooden ramp, dirt mound, or a car-transporter trailer with its ramp down | It must look like you can drive up it. The current slope is a grey cube.              | yes                     |
+| Slow areas                        | Oil slick decal, gravel patch, or puddle                                 | A flat decal or quad is enough                                                        | no                      |
+| Telephone pole (cubes)            | Wooden utility pole with a cross-arm                                     | Simple model, used in both biomes                                                     | already detailed enough |
 
 ## 2. Desert biome (current): Should
 
-| Item                      | What to look for                                    | Notes                          | Have it? |
-|---------------------------|-----------------------------------------------------|--------------------------------|----------|
-| Roadside rocks / boulders | 3–4 rock variants                                   | Breaks up the flat ground      |  kyle's rock pack        |
-| Dead trees / dry shrubs   | Leafless trees, tumbleweed, cactus                  | Solid meshes, not alpha cards  |  kyle's rock pack        |
-| Wrecks beside the road    | Rusted car shells, tyres, burnt-out bus             | Sells the apocalypse mood      |  low poly tires        |
-| Signs                     | Faded speed limit, "Next services 80 km", billboard | See section 5                  |  no        |
-| Sky                       | Hot, hazy sky (HDRI or gradient)                    | Replaces the default Unity sky | goegap. Try and check if background details does not break illusion        |
+| Item                      | What to look for                                    | Notes                          | Have it?                                                            |
+|---------------------------|-----------------------------------------------------|--------------------------------|---------------------------------------------------------------------|
+| Roadside rocks / boulders | 3–4 rock variants                                   | Breaks up the flat ground      | kyle's rock pack                                                    |
+| Dead trees / dry shrubs   | Leafless trees, tumbleweed, cactus                  | Solid meshes, not alpha cards  | kyle's rock pack                                                    |
+| Wrecks beside the road    | Rusted car shells, tyres, burnt-out bus             | Sells the apocalypse mood      | low poly tires                                                      |
+| Signs                     | Faded speed limit, "Next services 80 km", billboard | See section 5                  | no                                                                  |
+| Sky                       | Hot, hazy sky (HDRI or gradient)                    | Replaces the default Unity sky | goegap. Try and check if background details does not break illusion |
 
 ## 3. Rural biome (new): Must, then Should
 
 The look you described: green and grassy, few buildings, road furniture.
 
 ### Ground and road (Must)
-| Item                   | What to look for                                                               | Notes                                                                                          | Have it? |
-|------------------------|--------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------|----------|
-| Grass ground texture   | Tileable grass/meadow, ambientCG "Grass" sets                                  | Replaces the dirt material on the terrain planes. Pick one that tiles without obvious repeats. |   ambientCG Grass004      |
-| Rural road texture     | Narrower, more worn asphalt with a faded centre line, or one with grass verges | You could reuse Road009B tinted greyer                                                         |   reuse, for now      |
-| Verge / roadside strip | Gravel or dirt edge texture                                                    | Optional blend between road and grass                                                          |   aCG Ground 037        |
+| Item                   | What to look for                                                               | Notes                                                                                           | Have it?           |
+|------------------------|--------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------|--------------------|
+| Grass ground texture   | Tileable grass/meadow, ambientCG "Grass" sets                                  | Replaces the dirt material on the terrain planes. Pick one that tiles without obvious repeats.  | ambientCG Grass004 |
+| Rural road texture     | Narrower, more worn asphalt with a faded centre line, or one with grass verges | You could reuse Road009B tinted greyer                                                          | reuse, for now     |
+| Verge / roadside strip | Gravel or dirt edge texture                                                    | Optional blend between road and grass                                                           | aCG Ground 037     |
 
 ### Greenery (Must)
-| Item               | What to look for                                    | Notes                                                                | Have it? |
-|--------------------|-----------------------------------------------------|----------------------------------------------------------------------|----------|
+| Item               | What to look for                                    | Notes                                                                | Have it?                                                                                                                                       |
+|--------------------|-----------------------------------------------------|----------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------|
 | Trees              | 3–4 deciduous tree variants (oak or beech shapes)   | Solid crowns or a few large leaf cards. **Not** dense alpha foliage. | Free Trees (Darth_Artisan): Oak, Poplar, Fir, Palm. 0.9–2k tris, one shared material, darkened. Polygon Trees leafy trees removed (too heavy). |
-| Distant tree line  | Low-poly tree clump, or a tree-line billboard strip | Fills the horizon cheaply                                            | Free Trees at larger scale, or sprites from treeline.png |
-| Hedgerows / bushes | Box hedge segments and round bushes                 | Hedges line both sides, so they're great for a rural feel            | no         |
-| Grass tufts        | A few small grass clumps                            | Only a few near the road. Skip them if they cost too much.           | no         |
+| Distant tree line  | Low-poly tree clump, or a tree-line billboard strip | Fills the horizon cheaply                                            | Free Trees at larger scale, or sprites from treeline.png                                                                                       |
+| Hedgerows / bushes | Box hedge segments and round bushes                 | Hedges line both sides, so they're great for a rural feel            | no                                                                                                                                             |
+| Grass tufts        | A few small grass clumps                            | Only a few near the road. Skip them if they cost too much.           | no                                                                                                                                             |
 
 ### Road furniture (Must)
-| Item         | What to look for                                   | Notes                                                                    | Have it? |
-|--------------|----------------------------------------------------|--------------------------------------------------------------------------|----------|
-| Guard rails  | Steel W-beam guard rail segment, with an end piece | Tile along the road edge. Could also work as an obstacle in some chunks. | yes         |
-| Fences       | Wooden post-and-rail fence and a farm gate         | Field boundaries                                                         | no         |
-| Road signs   | Bend warning, speed limit, town name, give way     | See section 5                                                            | no         |
-| Marker posts | White/black reflective roadside posts              | Cheap, and they really sell the "road" look                              |          |
+| Item         | What to look for                                   | Notes                                                                    | Have it?  |
+|--------------|----------------------------------------------------|--------------------------------------------------------------------------|-----------|
+| Guard rails  | Steel W-beam guard rail segment, with an end piece | Tile along the road edge. Could also work as an obstacle in some chunks. | yes       |
+| Fences       | Wooden post-and-rail fence and a farm gate         | Field boundaries                                                         | no        |
+| Road signs   | Bend warning, speed limit, town name, give way     | See section 5                                                            | no        |
+| Marker posts | White/black reflective roadside posts              | Cheap, and they really sell the "road" look                              |           |
 
 ### Buildings, kept few (Should)
-| Item             | What to look for                           | Notes                        | Have it? |
-|------------------|--------------------------------------------|------------------------------|----------|
+| Item             | What to look for                           | Notes                        | Have it?                           |
+|------------------|--------------------------------------------|------------------------------|------------------------------------|
 | Farmhouse        | Small cottage or farmhouse                 | 1–2 placed far from the road | cut (01-12), can be replaced later |
-| Barn             | Barn and/or a grain silo                   | A strong rural silhouette    | yes         |
-| Small structures | Bus shelter, phone box, stone wall section | Roadside detail              |          |
+| Barn             | Barn and/or a grain silo                   | A strong rural silhouette    | yes                                |
+| Small structures | Bus shelter, phone box, stone wall section | Roadside detail              |                                    |
 
 ### Rural-specific obstacles (Should)
-| Item                            | What to look for                    | Notes                                | Have it? |
-|---------------------------------|-------------------------------------|--------------------------------------|----------|
-| Hay bales                       | Round or square bales               | Could be the rural version of `wall` | no        |
-| Abandoned tractor               | Tractor or trailer                  | Could be the rural version of `gap1` | could be taken from cars pack         |
-| Fallen tree                     | Trunk lying across part of the road | A good blocker                       | in Polygon trees, use branch         |
-| Livestock fencing / cattle grid | Optional                            | Nice extra                           | no         |
+| Item                            | What to look for                    | Notes                                | Have it?                      |
+|---------------------------------|-------------------------------------|--------------------------------------|-------------------------------|
+| Hay bales                       | Round or square bales               | Could be the rural version of `wall` | no                            |
+| Abandoned tractor               | Tractor or trailer                  | Could be the rural version of `gap1` | could be taken from cars pack |
+| Fallen tree                     | Trunk lying across part of the road | A good blocker                       | in Polygon trees, use branch  |
+| Livestock fencing / cattle grid | Optional                            | Nice extra                           | no                            |
 
 ### Sky and mood (Must)
-| Item         | What to look for               | Notes                                                      | Have it? |
-|--------------|--------------------------------|------------------------------------------------------------|----------|
-| Overcast sky | Cloudy/grey HDRI or a gradient | A grey, gloomy countryside suits zombies better than sunny | yes         |
-| Fog colour   | No asset needed                | Pale grey-green fog hides the edge of the world            | make optional setting        |
+| Item         | What to look for               | Notes                                                      | Have it?              |
+|--------------|--------------------------------|------------------------------------------------------------|-----------------------|
+| Overcast sky | Cloudy/grey HDRI or a gradient | A grey, gloomy countryside suits zombies better than sunny | yes                   |
+| Fog colour   | No asset needed                | Pale grey-green fog hides the edge of the world            | make optional setting |
 
 ## 4. Transition between biomes: Nice
 
-| Item                | What to look for                      | Notes                                             | Have it? |
-|---------------------|---------------------------------------|---------------------------------------------------|----------|
-| "Welcome to …" sign | Town or county boundary sign          | Shows the moment the player enters the rural area | no         |
-| Bridge / overpass   | A simple bridge the road passes under | Hides the swap between biomes                     | none suitable found. Option for rockface + tunnel upon download request         |
+| Item                | What to look for                      | Notes                                             | Have it?                                                                |
+|---------------------|---------------------------------------|---------------------------------------------------|-------------------------------------------------------------------------|
+| "Welcome to …" sign | Town or county boundary sign          | Shows the moment the player enters the rural area | no                                                                      |
+| Bridge / overpass   | A simple bridge the road passes under | Hides the swap between biomes                     | none suitable found. Option for rockface + tunnel upon download request |
 
 ## 5. Signs: one approach for both biomes
 

@@ -281,3 +281,30 @@ TODO Lab 10B skipped (A/B critique, revised assets, adaptive launcher icon, Pack
 TODO Lab 10A screenshots not taken yet. The game doesn't have enough assets in to look its best, and the shots won't take long once it's ready for display (StoreShot + DebugShotButton, 4 to 6 shots at 9:16 or 16:9, crop the Development Build watermark).
 
 marking Tuesday 1st Dec as the "Asset Freeze". from this date on, there will be no new visuals (models, textures). This will leave enough time to tweak the game for performance, bugs, and to return to skipped lab steps.
+29-11
+
+CA3 planning. Compared the CA3 spec and the CA2 marking feedback with the project and wrote ActionList.md: a deadline-ordered checklist that links to KnownIssues.md. QA evidence pack issues are noted in KnownIssues and deferred until the survey is done. (Planning and the audit were done with Claude Code.)
+- About / Build Info screen: BuildStamp now shows the game title and the build date. The date is written to Resources/build_date.txt by an editor pre-build script (Assets/Editor/BuildDateStamp.cs), so no build settings change.
+- README AI disclosure rewritten: it said no AI was used for code, which no longer matched credits.md. It now lists ChatGPT (privacy statement template) and Claude Code (gameplay code, bug fixes, planning docs).
+- Fuel meter CUT. Health stays the only fail condition.
+- Asset cleanup: removed the three model .zip files from Assets, the old zombie1 model and its textures, two unused truck textures, and two leftover zombie models parked in the Game scene. One of those ran an Animator every frame while off-screen, which was wasted CPU in every performance capture so far.
+- Playtest bug fixed: press and hold to steer only worked if the finger moved. TapSwipeInput timed the hold with Touch.time, which only updates when the touch sends an event, so a still finger never reached holdMinTime. It now uses InputState.currentTime. Also removed a Debug.Log that allocated garbage on every frame of a hold. Checked in Play mode with a simulated stationary touch (steers while held, stops on release).
+- Found: pressing Play with the Game scene open (without Boot) disables GameManager, because NewGame() reads Wallet.wallet before it exists. Builds are fine because Boot loads first. Noted in KnownIssues.
+- Planned a high-priority rework: replace the box and capsule-wheel car with the PROMETEO car controller, after the graphics pass and before tuning.
+
+30-11
+
+Graphics pass prep. Wrote docs/art.md, an asset shopping list in the same style as docs/audio.md: obstacle replacements (Must), desert dressing, and a new rural biome (grass, trees, hedges, guard rails, signs, a few buildings, overcast sky), with a mobile budget (props under 1-2k triangles, larger pieces under 5k, textures 512-1024, little alpha foliage, since the A13 is GPU-bound). Downloaded and imported most of it the same evening.
+TODO (low priority) the privacy statement should explain the INTERNET permission, or better, the permission should be removed from the build.
+
+01-12
+
+Asset import pass (asset freeze day).
+- Several downloads didn't show up as models. Unity has no built-in glTF importer, so the barn, police sign and ramp (.glb/.gltf) needed the glTFast package. The jersey barrier and both rusty cars were still inside .zip/.rar archives. The desert pack's .blend files import empty without Blender, so they were removed in favour of the OBJ versions.
+- Made URP materials for the props (Assets/Materials/Props) and set import scales (rusty cars, barrier). The barn rendered black because its glTF material was fully metallic with no metal map.
+- 95 materials in the Asset Store packs (Polygon Trees, Urban American vehicles) used built-in-pipeline shaders and rendered magenta in URP. Converted them to URP Lit / Simple Lit.
+- Capped 47 new textures for Android (512 for guardrail, tyres and barrier, 1024 for the rest). The guardrail came with three 4K maps for a 524-triangle rail.
+- Trees: Polygon Trees looked good but was far too heavy for the A13 (15k-90k triangles per tree, still 4k-25k at the lowest LOD). Switched to the Free Trees pack (0.9-2k triangles, one shared material, darkened to a muted olive) and removed the leafy Polygon Trees trees (pack went from 47 MB to 16 MB). Kept its rocks, shrubs and dead trees.
+- Cut the farmhouse (about 250 separate meshes, so about 250 draw calls) to save time. It can be replaced later.
+- Removed the package sample scenes (PROMETEO and Urban American demos).
+- Remaining asset work (prefabs, scales, skyboxes, fog, signs) is listed in ActionList 2a.

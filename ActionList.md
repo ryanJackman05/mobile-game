@@ -31,9 +31,36 @@ The 40-mark section (A) wants a complete loop, a bug-free session, content varie
 - [ ] Credit any new assets in [credits.md](docs/credits.md) as you add them.
 - [x] Asset import pass (01-12): glTFast added for the `.glb`/`.gltf` models, the barrier and rusty-car FBXs extracted, URP materials made for all props (`Assets/Materials/Props`), built-in shaders in the Asset Store packs converted to URP, Android texture caps set, and package sample scenes removed.
 - [x] Trees (01-12): switched to Free Trees (Darth_Artisan): 0.9–2k triangles each, one shared, darkened material. The Polygon Trees leafy trees (15k–90k triangles) are removed. Its rocks, shrubs, grass, `deadTree` / `dryBranches` and `dryFallenBranchesTree` stay.
-- [ ] Polygon Trees leftovers are still heavy. Use the lowest LOD for shrubs (`shrubL`, about 2.3k) and `dryFallenBranchesTree` (about 2.7k). Grass clumps are 3.4k each, so use them sparingly or skip them. Rocks are fine (about 400).
-- [ ] The glTF models (barn, police sign, ramp) keep their glTF shaders. Assign the URP materials in `Assets/Materials/Props` on their prefabs (glTFast ignores material remaps).
 - [x] Asset cleanup (29-11): the three model `.zip` files, the old `zombie1` model and textures, two unused truck textures, and two leftover zombie models in the Game scene (one ran an Animator every frame) are removed. The `zombieNew` textures are the live zombie and stay.
+
+## 2a. Asset import follow-ups (do during the graphics pass)
+
+Suggestions from the import that aren't done yet. Most happen when the assets are turned into prefabs.
+
+**Prefab setup**
+- [ ] The glTF models (barn, police sign, ramp) keep glTFast's own shader. Assign the URP materials in `Assets/Materials/Props` on their prefabs, because glTFast ignores material remaps.
+- [ ] Fix the scale on the prefabs: the police sign imports about 110 m tall (scale it to about 0.01), and the bike ramp is 0.6 m (scale it up to car size, roughly 3 m wide by 7 m long).
+- [ ] `tires.fbx` is one sheet of 10 tyre objects. Make prefabs from the individual children (`TireStack1`, `TirePile1/2`, `Tire1–5`) rather than the whole sheet (8k triangles).
+- [ ] Rusty cars: keep or drop the transparent drop-shadow quad (`Plane001`). It looks nicer, but it's a transparent layer over the road.
+- [ ] Polygon Trees leftovers are heavy. Use the lowest LOD for shrubs (`shrubL`, about 2.3k) and `dryFallenBranchesTree` (about 2.7k). Grass clumps are 3.4k each, so use them sparingly or skip them. Rocks are fine (about 400).
+- [ ] Spawn roadside props through pools, like the telephone poles: one set per biome, with random scale (0.8–1.3×) and yaw so repeats aren't obvious.
+
+**Look and mood**
+- [ ] Skyboxes: the three 1k HDRIs (`goegap` desert, `soliltude` / `nqweba_dawn`) are imported but unused. Make skybox materials and assign one per biome.
+- [ ] Fog: desert haze, and pale grey-green for the rural biome (you noted it should be an optional setting). Check the cost on the A13.
+- [ ] Horizon: `treeline.png` billboard strip behind the fog for the rural biome (2 triangles per tree line).
+- [ ] Re-check the Free Trees colour in the scene with fog and the sky, and nudge `Free_Tree.mat` if it's too bright or dark.
+- [ ] Desert pack and Awbme cars are bright and cartoony. Desaturate `Desert_Palette` and the others, or use the Free Trees palm instead of the desert-pack palms.
+
+**Missing Must items (no asset needed)**
+- [ ] Slow areas: oil slick as a flat quad with a dark, glossy material.
+- [ ] Hedges: `shrubL` lowest LOD in rows, or stretched boxes with the Grass004 material.
+- [ ] Road signs and marker posts: a simple post made from basic shapes, plus sign-face textures ("EVACUATION ROUTE", "QUARANTINE ZONE", bends, speed limits).
+
+**Tidy and measure**
+- [ ] Before the final build, remove pack content you don't use (e.g. Awbme `Air Plane_1`, `Free_Trees/.../No Name.mat`, unused Urban American vehicles) so the project matches what's measured.
+- [ ] Optional: shrink the 4K guardrail source PNGs to 1024 to cut repo size. The build is already capped at 512. History still keeps the old copies, and `.git` is about 805 MB.
+- [ ] Profile on device after the art is placed: frame time, batches/SetPass calls and memory, before and after, for the CA3 performance page.
 
 ## 2b. Player car controller rework (HIGH PRIORITY: after the graphics pass, before tuning and playtesting)
 
