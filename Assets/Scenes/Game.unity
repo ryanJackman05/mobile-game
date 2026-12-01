@@ -5480,6 +5480,8 @@ MonoBehaviour:
   - {fileID: 4192533322264753512, guid: c7be1c929ac7bd04a92a32ed6a92fdff, type: 3}
   - {fileID: 6811553657558632661, guid: c649b8ed4f93a4d4eacf1078b96ea204, type: 3}
   - {fileID: 745100635391651036, guid: 317f8913893792645b51fdc8f3a147c7, type: 3}
+  - {fileID: 7407965292199445396, guid: 838c24146cf0d7f46aebcde6d7278991, type: 3}
+  - {fileID: 2237742159605139309, guid: b44d2e2632d06dd4db94f880680d2c9d, type: 3}
   telephonePolePrefab: {fileID: 9026837204118761788, guid: 87a21a6509aa46e47a59cec2cd943280, type: 3}
 --- !u!4 &976563032
 Transform:

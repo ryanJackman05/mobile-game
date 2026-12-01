@@ -308,3 +308,10 @@ Asset import pass (asset freeze day).
 - Cut the farmhouse (about 250 separate meshes, so about 250 draw calls) to save time. It can be replaced later.
 - Removed the package sample scenes (PROMETEO and Urban American demos).
 - Remaining asset work (prefabs, scales, skyboxes, fog, signs) is listed in ActionList 2a.
+
+Obstacle rebuild (graphics pass, phase 1). Every obstacle now keeps its art under a "Visual" child with no colliders, and collision is simple boxes on the Obstacle layer, so swapping art can't change how the game plays.
+- wall: pair of jersey barriers. The collision box is 1.4 m tall even though the barrier is 0.8 m, so the front crash trigger can't pass over it.
+- gap1: two angled rusty wrecks with the same ~2.9 m gap as before, and the repair box in the middle. Their transparent drop-shadow quads are switched off for now.
+- ramp: the upturned-car ramp is replaced by the wooden kicker ramp, and the slope collider is fitted under it. The ramp & container keeps the upturned car (it's distinct from the front, and it looks great).
+- New obstacles: the police "road closed" sign (narrow, like the old barrel wall) and two tyre stacks, built from just the stack mesh instead of the whole 8k-triangle tyre sheet.
+- Checked in Play mode: all six spawn and sit on the road at the right height, and there are no new errors.
