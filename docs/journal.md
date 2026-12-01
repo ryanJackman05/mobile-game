@@ -294,12 +294,12 @@ CA3 planning. Compared the CA3 spec and the CA2 marking feedback with the projec
 
 30-11
 
-Graphics pass prep. Wrote docs/art.md, an asset shopping list in the same style as docs/audio.md: obstacle replacements (Must), desert dressing, and a new rural biome (grass, trees, hedges, guard rails, signs, a few buildings, overcast sky), with a mobile budget (props under 1-2k triangles, larger pieces under 5k, textures 512-1024, little alpha foliage, since the A13 is GPU-bound). Downloaded and imported most of it the same evening.
+Graphics pass prep. Claude Code wrote docs/art.md, an asset shopping list in the same style as docs/audio.md: obstacle replacements (Must), desert dressing, and a new rural biome (grass, trees, hedges, guard rails, signs, a few buildings, overcast sky), with a mobile budget (props under 1-2k triangles, larger pieces under 5k, textures 512-1024, little alpha foliage, since the A13 is GPU-bound). I found, downloaded and imported most of the assets myself the same evening.
 TODO (low priority) the privacy statement should explain the INTERNET permission, or better, the permission should be removed from the build.
 
 01-12
 
-Asset import pass (asset freeze day).
+Asset import pass (asset freeze day). Done with Claude Code: it installed glTFast, extracted the archives, made the URP materials, converted the built-in shaders and set the texture caps. I made the glTF prefabs, picked the tree pack and darkened its material, and cut the farmhouse.
 - Several downloads didn't show up as models. Unity has no built-in glTF importer, so the barn, police sign and ramp (.glb/.gltf) needed the glTFast package. The jersey barrier and both rusty cars were still inside .zip/.rar archives. The desert pack's .blend files import empty without Blender, so they were removed in favour of the OBJ versions.
 - Made URP materials for the props (Assets/Materials/Props) and set import scales (rusty cars, barrier). The barn rendered black because its glTF material was fully metallic with no metal map.
 - 95 materials in the Asset Store packs (Polygon Trees, Urban American vehicles) used built-in-pipeline shaders and rendered magenta in URP. Converted them to URP Lit / Simple Lit.
@@ -309,21 +309,21 @@ Asset import pass (asset freeze day).
 - Removed the package sample scenes (PROMETEO and Urban American demos).
 - Remaining asset work (prefabs, scales, skyboxes, fog, signs) is listed in ActionList 2a.
 
-Obstacle rebuild (graphics pass, phase 1). Every obstacle now keeps its art under a "Visual" child with no colliders, and collision is simple boxes on the Obstacle layer, so swapping art can't change how the game plays.
+Obstacle rebuild (graphics pass, phase 1, implemented by Claude Code under my direction; I set up the kicker ramp and asked to keep the upturned car on the ramp & container). Every obstacle now keeps its art under a "Visual" child with no colliders, and collision is simple boxes on the Obstacle layer, so swapping art can't change how the game plays.
 - wall: pair of jersey barriers. The collision box is 1.4 m tall even though the barrier is 0.8 m, so the front crash trigger can't pass over it.
 - gap1: two angled rusty wrecks with the same ~2.9 m gap as before, and the repair box in the middle. Their transparent drop-shadow quads are switched off for now.
 - ramp: the upturned-car ramp is replaced by the wooden kicker ramp, and the slope collider is fitted under it. The ramp & container keeps the upturned car (it's distinct from the front, and it looks great).
 - New obstacles: the police "road closed" sign (narrow, like the old barrel wall) and two tyre stacks, built from just the stack mesh instead of the whole 8k-triangle tyre sheet.
 - Checked in Play mode: all six spawn and sit on the road at the right height, and there are no new errors.
 
-Sky and fog (graphics pass, phase 2).
+Sky and fog (graphics pass, phase 2, implemented by Claude Code; I tilted the camera and adjusted the skybox myself).
 - Skyboxes from the Poly Haven HDRIs, moved to Textures/Sky, Android max 1024, panoramic skybox materials in Materials/Sky. The HDRIs are ground-level photos with real scenery below the horizon (a palace, a lake, a road), but the game only ever looks forward, so each sky is rotated to put its best part ahead: goegap at 240 degrees (open desert plain, distant mountains) and soliltude at 0 degrees (overcast, tree line) for the rural biome.
 - Ambient light switched from Skybox to Gradient (trilight), with colours sampled from the sky. The scenes had never had lighting baked, so Skybox ambient was still using Unity's default sky. Gradient needs no bake and can be changed at runtime when the biome switches.
 - Linear fog in the Game scene (start 30 m, end 110 m, sand-coloured haze) to fade objects in near the spawn distance (about 92 m from the camera).
 - Fog is optional: FogSetting (PlayerPrefs "fog", on by default) switches it off on scene load, with a "Fog" toggle on the main menu above High FPS Mode.
 - Found while testing: the gameplay camera is tilted down so far that the horizon is off screen, so the sky isn't visible during play. It only affects the ambient colours.
 
-Roadside dressing (graphics pass, phase 3).
+Roadside dressing (graphics pass, phase 3, implemented by Claude Code: BiomeDefinition, RoadsideSpawner and the prop prefabs).
 - New BiomeDefinition asset (Data/Biomes/Desert and Rural): the biome's look (sky, fog, ambient colours, ground and road materials) plus "roadside bands", each a list of prefabs with a distance from the road edge, spacing, chance per side, scale range, and whether it lines up with the road.
 - New RoadsideSpawner in the Game scene spawns the bands on both sides from pools, pre-fills the visible stretch at the start of every round, and has SetBiome() ready for the biome switch. Telephone poles moved out of GameManager into this system (the poles band).
 - 21 roadside prop prefabs in Prefabs/Props/Shared, Desert and Rural, all wrapped the same way: MoveWithWorld on the root, model grounded and centred, colliders and LOD groups stripped. Polygon Trees shrubs and bare trees use a single low LOD mesh (2.3-3k triangles). Far props don't cast shadows.
@@ -331,14 +331,20 @@ Roadside dressing (graphics pass, phase 3).
 - About 23 props are active at once in the desert. Editor frame time was unchanged (~17-18 ms); still needs measuring on the A13.
 - Bug on the way: the spawner's biome reference didn't save when it was set in the same step that created the asset, so the first desert test spawned nothing. Fixed by assigning it again in a separate step.
 
-Desert re-dress. The first desert set looked toy-like next to the photo-textured road, sky and wrecks: the OpenGameArt low-poly desert pack (bright flat palette colours) plus Polygon Trees' flat-coloured rocks.
+Desert re-dress (my call; I found the cactus pack and imported Kyle's Rock Pack, and Claude Code built the prefabs, updated the biome bands and removed the old assets). The first desert set looked toy-like next to the photo-textured road, sky and wrecks: the OpenGameArt low-poly desert pack (bright flat palette colours) plus Polygon Trees' flat-coloured rocks.
 - Replaced with a realistic cactus pack (9 saguaro variants, 350-820 triangles, textures capped at 512) and Kyle's Rock Pack: sandstone boulder_5/rock_5 (bl and tl colourways) for the desert, and mossy boulder_2/rock_2 for the rural biome. Kyle's rocks are only 36-64 triangles each; their 2048 atlases are capped at 1024.
 - Desert bands now: poles, cacti, small sandstone rocks, sparse bare trees, wrecks/tyres/fallen trunks, and large far boulders. The rural debris band uses mossy rocks, plus a new "field boulders" band.
 - Removed the desert pack, the Polygon Trees rocks, and Kyle's unused snowy/arid/mossy-2 textures (Kyle's pack went from 64 MB to 15 MB). A dependency check caught that two new cactus prefabs reused old file names, so those weren't deleted.
 
-Biome switch (graphics pass, phase 4).
+Biome switch (graphics pass, phase 4, implemented by Claude Code; I chose the tunnel model).
 - New BiomeManager in the Game scene. Every 1500 m it sends a tunnel hill down the road. The biome changes while the camera is inside the tunnel: sky, ground and road materials, and the roadside set swap there, and fog and ambient colours blend over about 1.2 s. Desert and rural loop, and every new round starts in the desert.
 - The tunnel model (american_road_through_tunnel.glb, about 8.7k triangles, 12 parts): its road is a 6 m hump, but our road is flat, so the model is lowered until the tunnel floor sits at road level and its own road surfaces are hidden. It's scaled x0.038 so the ceiling (7.4 m) clears the camera (5.5 m). URP Lit copies of its materials, no shadows. 7 parts and about 6.2k triangles are visible.
 - The cutting's banks run about 100 m either side of the tunnel, so roadside props are held off for that whole stretch (nothing clips into the banks). Obstacles and zombies are only held off for the tunnel itself, so the cutting still has gameplay. BiomeManager moves the tunnel itself rather than using MoveWithWorld, which would switch the 200 m object off while half of it was still in view.
 - RoadsideSpawner now keeps one set of pools per biome, so switching back and forth reuses objects instead of creating new ones every time. ScrollWithWorld can swap its material without the texture jumping.
 - Tested by forcing the switch and running at 30 m/s: 7 clean switches in about 10.5 km, no errors.
+
+Tunnel polish and tidy-up.
+- My own work: I spent some time modifying the tunnel. I added rock faces to hide the seams where the hill meets the flat ground, and re-enabled some tunnel objects that Claude (Claude Code) had disabled when it built the prefab. The result is a clean, satisfying transition between the biomes.
+- I recoloured the bare tree material, which rendered white and ghostly after the shader conversion. Rock and tree density hasn't been tuned yet (each band's spacing and chance in the biome assets).
+- Claude Code trimmed Kyle's Rock Pack at my request: it removed the flat plane and the tiny pebble models (rock_3, rock_6, rock_7), and the br/tr colourways of everything else. 26 models remain (bl and tl). rock_5 stays because the desert's small rocks use it.
+- Note: Claude Code built the prop prefabs from fully unpacked copies of the pack prefabs, so they only depend on the pack's FBX meshes, materials and textures, not on the pack's own prefabs.
