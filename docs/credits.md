@@ -76,8 +76,6 @@ https://sketchfab.com/3d-models/old-rusty-car-2-544aa41de67b48cf89f8fcc2bb06e8f4
 ramp
 https://sketchfab.com/3d-models/low-poly-used-bike-ramp-2d81c48fda8d4b05863c378e68042d7b
 
-desert trees
-https://opengameart.org/content/low-poly-desert-assets
 
 tire stack
 https://sketchfab.com/3d-models/low-poly-tires-ee5c23e22d754841ab101fa3f6f55a9e
@@ -88,18 +86,22 @@ https://opengameart.org/content/isometric-64x64-outside-tileset
 guardrail
 https://sketchfab.com/3d-models/guardrail-road-76e85683d30c4e6ba35da370467b7aa6
 
-
 barn
 https://sketchfab.com/3d-models/barn-x8CkEHnQRAa3IlcNwe0yMOR7FKC
 
 police standing sign
 https://sketchfab.com/3d-models/police-road-closed-sign-7b5d49abae8442e2a2d5d9bb0cb2243c
 
+cactus pack
+https://sketchfab.com/3d-models/cactus-pack-588596f1601d48e6ad4cb24b31c3f33c
+
 ### added packages
 - Mobile Optimize-Free Low Poly Cars
 - UAA - City Props - Vehicles
-- Kyle's Rock Pack
-- Polygon Trees (rocks, shrubs, grass, dead trees only; leafy trees removed)
+- Kyle's Rock Pack --- using materials:
+  - bl(2) - M_mossy_rocks_1,  
+  - bl(5) & tl(5) - M_sand_stone_rocks
+- Polygon Trees (shrubs, grass, dead trees only; leafy trees and rocks removed)
 - Free Trees (Darth_Artisan)
 
 ## Misc

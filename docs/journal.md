@@ -322,3 +322,16 @@ Sky and fog (graphics pass, phase 2).
 - Linear fog in the Game scene (start 30 m, end 110 m, sand-coloured haze) to fade objects in near the spawn distance (about 92 m from the camera).
 - Fog is optional: FogSetting (PlayerPrefs "fog", on by default) switches it off on scene load, with a "Fog" toggle on the main menu above High FPS Mode.
 - Found while testing: the gameplay camera is tilted down so far that the horizon is off screen, so the sky isn't visible during play. It only affects the ambient colours.
+
+Roadside dressing (graphics pass, phase 3).
+- New BiomeDefinition asset (Data/Biomes/Desert and Rural): the biome's look (sky, fog, ambient colours, ground and road materials) plus "roadside bands", each a list of prefabs with a distance from the road edge, spacing, chance per side, scale range, and whether it lines up with the road.
+- New RoadsideSpawner in the Game scene spawns the bands on both sides from pools, pre-fills the visible stretch at the start of every round, and has SetBiome() ready for the biome switch. Telephone poles moved out of GameManager into this system (the poles band).
+- 21 roadside prop prefabs in Prefabs/Props/Shared, Desert and Rural, all wrapped the same way: MoveWithWorld on the root, model grounded and centred, colliders and LOD groups stripped. Polygon Trees shrubs and bare trees use a single low LOD mesh (2.3-3k triangles). Far props don't cast shadows.
+- Desert: poles, scrub (cacti, dead trees, rocks), occasional wrecks/tyre piles/bones, far rocks and palms. Rural: poles, a continuous guardrail (10 m segments every 10 m), shrubs, trees, debris, a far tree line and an occasional barn. New grass ground material from ambientCG Grass004.
+- About 23 props are active at once in the desert. Editor frame time was unchanged (~17-18 ms); still needs measuring on the A13.
+- Bug on the way: the spawner's biome reference didn't save when it was set in the same step that created the asset, so the first desert test spawned nothing. Fixed by assigning it again in a separate step.
+
+Desert re-dress. The first desert set looked toy-like next to the photo-textured road, sky and wrecks: the OpenGameArt low-poly desert pack (bright flat palette colours) plus Polygon Trees' flat-coloured rocks.
+- Replaced with a realistic cactus pack (9 saguaro variants, 350-820 triangles, textures capped at 512) and Kyle's Rock Pack: sandstone boulder_5/rock_5 (bl and tl colourways) for the desert, and mossy boulder_2/rock_2 for the rural biome. Kyle's rocks are only 36-64 triangles each; their 2048 atlases are capped at 1024.
+- Desert bands now: poles, cacti, small sandstone rocks, sparse bare trees, wrecks/tyres/fallen trunks, and large far boulders. The rural debris band uses mossy rocks, plus a new "field boulders" band.
+- Removed the desert pack, the Polygon Trees rocks, and Kyle's unused snowy/arid/mossy-2 textures (Kyle's pack went from 64 MB to 15 MB). A dependency check caught that two new cactus prefabs reused old file names, so those weren't deleted.

@@ -22,7 +22,6 @@ public class GameManager : MonoBehaviour
     [SerializeField] private float startSpeed;
     [SerializeField] private float startWidth;
     [SerializeField] private Vector2 spawnDistanceRange;
-    [SerializeField] private float interPoleDistance;
     
     public static float currentSpeed; // what the world actually scrolls at (negative)
     private float baseSpeed;          // the difficulty ramp; currentSpeed recovers toward this after penalties
@@ -36,16 +35,14 @@ public class GameManager : MonoBehaviour
     
     float zombieDistance; // distance until next zombie spawn
     float obstacleDistance; // 
-    float poleDistance; // 
     
     private float roundStartTime;
     private int roundCoinsEarned;
     private int attempt;
 
-    private Pool zombiePool, obstaclePool, itemPool, propPool, telephonePolePool;
+    private Pool zombiePool, obstaclePool; // roadside scenery and telephone poles: RoadsideSpawner
     [SerializeField] GameObject zombiePrefab;
     [SerializeField] GameObject[] obstaclePrefabs; // todo perhaps convert to multiple small pools later, one for each specific obstacle type, and one large pool for basic props
-    [SerializeField] GameObject telephonePolePrefab;
 
     // public ObjectPool<item>
     // public ObjectPool<Obstacle> // 2 of each variant should be good
@@ -61,9 +58,6 @@ public class GameManager : MonoBehaviour
         zombiePool.CreatePool(10);
         obstaclePool = new Pool(obstaclePrefabs);
         obstaclePool.CreatePool(10);
-        
-        telephonePolePool = new Pool(telephonePolePrefab);
-        telephonePolePool.CreatePool(6);
 
         NewGame();
     }
@@ -82,8 +76,6 @@ public class GameManager : MonoBehaviour
         if(zombieDistance <= 0) SpawnZombie();
         obstacleDistance += dist;
         if(obstacleDistance <= 0) SpawnObstacle();
-        poleDistance += dist;
-        if(poleDistance <= 0) SpawnPole();
 
         if (state == GameState.Playing) currentDistance -= dist; // the coast after a crash doesn't count, so the score matches the saved best
         if (state == GameState.Playing) // during GameOver the SlowDown routine owns currentSpeed
@@ -228,14 +220,6 @@ public class GameManager : MonoBehaviour
 
         // reset timer
         obstacleDistance = Random.Range(spawnDistanceRange.x, spawnDistanceRange.y);
-    }
-    
-    void SpawnPole()
-    {
-        telephonePolePool.spawn(new Vector3(-roadWidth/2 - 1, 0, 80), Quaternion.identity);
-        telephonePolePool.spawn(new Vector3(roadWidth/2 + 1, 0, 80), Quaternion.identity);
-        // reset timer
-        poleDistance = interPoleDistance;
     }
 }
 

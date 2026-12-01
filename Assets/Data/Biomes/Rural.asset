@@ -1,0 +1,110 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03fbe666f987e0e4e9c1542f40d00f1b, type: 3}
+  m_Name: Rural
+  m_EditorClassIdentifier: Assembly-CSharp::BiomeDefinition
+  skybox: {fileID: 2100000, guid: 238c5ec7f25774d43807891f8812d1c6, type: 2}
+  fogColor: {r: 0.6, g: 0.63, b: 0.58, a: 1}
+  fogStart: 25
+  fogEnd: 100
+  ambientSky: {r: 0.8, g: 0.82, b: 0.85, a: 1}
+  ambientEquator: {r: 0.526, g: 0.508, b: 0.474, a: 1}
+  ambientGround: {r: 0.3, g: 0.32, b: 0.21, a: 1}
+  groundMaterial: {fileID: 2100000, guid: 8ae868f53230500498a0270c371844f2, type: 2}
+  roadMaterial: {fileID: 2100000, guid: 4b794ea5299ce674eb21581674a29796, type: 2}
+  roadside:
+  - name: Telephone poles
+    prefabs:
+    - {fileID: 9026837204118761788, guid: 87a21a6509aa46e47a59cec2cd943280, type: 3}
+    poolSize: 8
+    offset: {x: 1.2, y: 1.2}
+    spacing: {x: 30, y: 30}
+    chance: 1
+    bothSides: 1
+    alignToRoad: 1
+    scale: {x: 1, y: 1}
+  - name: Guardrail
+    prefabs:
+    - {fileID: 7994485644396002900, guid: 2a33701ea7ee2ae498c1b6e12569e419, type: 3}
+    poolSize: 22
+    offset: {x: 0.4, y: 0.4}
+    spacing: {x: 10, y: 10}
+    chance: 1
+    bothSides: 1
+    alignToRoad: 1
+    scale: {x: 1, y: 1}
+  - name: Hedge shrubs
+    prefabs:
+    - {fileID: 3858149395585534557, guid: d398727ae60e11f4290bf27749dff744, type: 3}
+    poolSize: 14
+    offset: {x: 1.8, y: 3.5}
+    spacing: {x: 4, y: 8}
+    chance: 0.5
+    bothSides: 1
+    alignToRoad: 0
+    scale: {x: 1.5, y: 2.5}
+  - name: Trees
+    prefabs:
+    - {fileID: 2212975468924560000, guid: 789f54c82482a6e459cb0c1cb30b4c56, type: 3}
+    - {fileID: 3531564292202266743, guid: 2a6b478990b365446b9be7ebe736bb29, type: 3}
+    - {fileID: 8565445098535339719, guid: 576844dd4c983a743a2376140dc4fa96, type: 3}
+    - {fileID: 2064842908063170190, guid: 5d5fb0f3772dca441ada3f84e9d7b42d, type: 3}
+    poolSize: 20
+    offset: {x: 4, y: 14}
+    spacing: {x: 6, y: 12}
+    chance: 0.8
+    bothSides: 1
+    alignToRoad: 0
+    scale: {x: 1.3, y: 2}
+  - name: Debris
+    prefabs:
+    - {fileID: 7911931199513281087, guid: 88f0127008fbeb44fa6ec00672129a4d, type: 3}
+    - {fileID: 7278050392389813526, guid: bf09f4d7b73a2474bab1a4591af9f7be, type: 3}
+    - {fileID: 6863039931263560854, guid: 301ef89f7e388b441a1945e25320be7b, type: 3}
+    - {fileID: 3860788712239890957, guid: 7a5ec2d196502e84bbcde0420ac8e351, type: 3}
+    poolSize: 8
+    offset: {x: 3, y: 10}
+    spacing: {x: 25, y: 60}
+    chance: 0.5
+    bothSides: 1
+    alignToRoad: 0
+    scale: {x: 1, y: 1.3}
+  - name: Far tree line
+    prefabs:
+    - {fileID: 1550390344311108175, guid: e070d22ee3395554090ba8ecd3935465, type: 3}
+    poolSize: 14
+    offset: {x: 16, y: 40}
+    spacing: {x: 8, y: 16}
+    chance: 0.9
+    bothSides: 1
+    alignToRoad: 0
+    scale: {x: 1.8, y: 3}
+  - name: Barn
+    prefabs:
+    - {fileID: 339341401223015978, guid: 41ec61ccbc5c51145b9e8881cbdf4928, type: 3}
+    poolSize: 2
+    offset: {x: 20, y: 35}
+    spacing: {x: 150, y: 250}
+    chance: 0.5
+    bothSides: 1
+    alignToRoad: 0
+    scale: {x: 1, y: 1}
+  - name: Field boulders
+    prefabs:
+    - {fileID: 7278050392389813526, guid: bf09f4d7b73a2474bab1a4591af9f7be, type: 3}
+    poolSize: 8
+    offset: {x: 8, y: 30}
+    spacing: {x: 20, y: 40}
+    chance: 0.6
+    bothSides: 1
+    alignToRoad: 0
+    scale: {x: 1.2, y: 3}
