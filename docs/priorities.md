@@ -67,8 +67,32 @@ Smaller conflicts with the MDA:
 
 ## Labs to return to
 
-- [ ] **Lab 10A screenshots** (Part C): wait until the game has enough assets to look its best. Quick to do once it's ready.
-- [ ] **Lab 10B** skipped: A/B critique, two revised assets, adaptive launcher icon, Pack 3 survey check.
+Unfinished lab steps as of 06-12-2026 (after the asset freeze), in week order. The output each lab expects is in brackets.
+
+- [ ] **Lab 10A Part C:** store screenshots (StoreShot + DebugShotButton). The asset freeze has passed, so this is ready to do.
+- [ ] **Lab 10B** (all parts, A–E) (`docs/store/critique-notes.md`):
+  - [ ] A/B pairs
+  - [ ] Three critique rounds
+  - [ ] Two revised assets
+  - [ ] Two-layer adaptive launcher icon (also needed for W12 checklist item 8)
+  - [ ] Pack 3 survey check
+- [ ] **W11 Lab A** (all parts, A–E) (`docs/CA3/perf/`, `docs/CA3/qa/resume-tests.md`):
+  - [ ] A: Perfetto trace
+  - [ ] B: AGI capture of one heavy frame
+  - [ ] C: ResumeGuard on every timed Awaitable
+  - [ ] D: six-case resume matrix
+  - [ ] E: file the evidence
+- [ ] **W11 Lab B** (all parts, A–E) (`docs/QA/`: `bugs.md`, `survey.md`, `performance.md`, `test-plan.md`):
+  - [ ] A: export and tag the survey
+  - [ ] B: ranked fix list
+  - [ ] C: fix the top two and re-test with FrameTimeSampler
+  - [ ] D: privacy statement check
+  - [ ] E: QA pack skeleton
+- [ ] **W12 Lab A** (Part B, About screen, is done) (`/Builds/Final/`, `docs/QA/release-checklist.md`):
+  - [ ] A: eight-point release checklist
+  - [ ] C: final release-signed APK (ARM64, Development Build off)
+  - [ ] D: sideload on two phones and verify with `dumpsys`
+  - [ ] E: 90-second play-through capture
 
 ## Moved to CA3
 
