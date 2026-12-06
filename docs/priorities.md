@@ -74,7 +74,7 @@ Unfinished lab steps as of 06-12-2026 (after the asset freeze), in week order. T
   - [ ] A/B pairs
   - [ ] Three critique rounds
   - [ ] Two revised assets
-  - [ ] Two-layer adaptive launcher icon (also needed for W12 checklist item 8)
+  - [x] Two-layer adaptive launcher icon (also needed for W12 checklist item 8)
   - [ ] Pack 3 survey check
 - [ ] **W11 Lab A** (all parts, A–E) (`docs/CA3/perf/`, `docs/CA3/qa/resume-tests.md`):
   - [ ] A: Perfetto trace
@@ -88,8 +88,9 @@ Unfinished lab steps as of 06-12-2026 (after the asset freeze), in week order. T
   - [ ] C: fix the top two and re-test with FrameTimeSampler
   - [ ] D: privacy statement check
   - [ ] E: QA pack skeleton
-- [ ] **W12 Lab A** (Part B, About screen, is done) (`/Builds/Final/`, `docs/QA/release-checklist.md`):
+- [ ] **W12 Lab A** (Part B, About screen, should be repeated on the Main Menu) (`/Builds/Final/`, `docs/QA/release-checklist.md`):
   - [ ] A: eight-point release checklist
+  - [ ] B: additional simple UI about panel, in home screen, 
   - [ ] C: final release-signed APK (ARM64, Development Build off)
   - [ ] D: sideload on two phones and verify with `dumpsys`
   - [ ] E: 90-second play-through capture

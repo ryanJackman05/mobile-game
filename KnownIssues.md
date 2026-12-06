@@ -45,3 +45,4 @@ Deferred for now (29-11-2026). These are needed for the CA3 QA evidence pack.
 - `ResetCar()` teleports through the transform while the Rigidbody is interpolated, which may show a one-frame smear on restart (not confirmed).
 - Pressing Play with the Game scene open (without Boot) throws a NullReferenceException in `GameManager.NewGame()` (`Wallet.wallet` is null), so Unity disables GameManager and nothing spawns. Builds are unaffected because Boot always loads first.
 - The player car is a box with low-friction capsule "wheels". It will be rebuilt on the PROMETEO Car Controller (see ActionList 2b).
+- Road scrolling on main menu, should be static

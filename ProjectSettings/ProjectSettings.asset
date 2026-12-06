@@ -152,8 +152,6 @@ PlayerSettings:
   bundleVersion: 0.9.3
   preloadedAssets:
   - {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  - {fileID: 8625143346564906865, guid: b8ed657b1b4c8c948881026426821cb9, type: 2}
-  - {fileID: 11400000, guid: e373297287fde24408a6634bb7f93a1d, type: 2}
   metroInputSource: 0
   wsaTransparentSwapchain: 0
   xboxOneDisableKinectGpuReservation: 1
@@ -404,7 +402,9 @@ PlayerSettings:
       m_SubKind: App Store
   - m_BuildTarget: Android
     m_Icons:
-    - m_Textures: []
+    - m_Textures:
+      - {fileID: 2800000, guid: c43a26f1c6c44a4e8c7fd9086a3ec0d8, type: 3}
+      - {fileID: 2800000, guid: 3da8e634c9434e9f92bd1aa12fc7ef6e, type: 3}
       m_Width: 432
       m_Height: 432
       m_Kind: 2

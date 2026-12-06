@@ -45,11 +45,11 @@ MonoBehaviour:
     - {fileID: 2141420391967487687, guid: 20f73a0f5812df6459b8e7d61296b80f, type: 3}
     poolSize: 18
     offset: {x: 1.5, y: 10}
-    spacing: {x: 6, y: 12}
+    spacing: {x: 30, y: 40}
     chance: 0.6
     bothSides: 1
     alignToRoad: 0
-    scale: {x: 1.1, y: 1.8}
+    scale: {x: 0.8, y: 1.1}
   - name: Small rocks
     prefabs:
     - {fileID: 3573902483913543044, guid: fb1f9ad3981ca3b4d93eccee19067ae5, type: 3}
@@ -57,7 +57,7 @@ MonoBehaviour:
     poolSize: 14
     offset: {x: 1, y: 8}
     spacing: {x: 6, y: 12}
-    chance: 0.6
+    chance: 0.3
     bothSides: 1
     alignToRoad: 0
     scale: {x: 2.5, y: 5}

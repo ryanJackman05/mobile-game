@@ -348,3 +348,7 @@ Tunnel polish and tidy-up.
 - I recoloured the bare tree material, which rendered white and ghostly after the shader conversion. Rock and tree density hasn't been tuned yet (each band's spacing and chance in the biome assets).
 - Claude Code trimmed Kyle's Rock Pack at my request: it removed the flat plane and the tiny pebble models (rock_3, rock_6, rock_7), and the br/tr colourways of everything else. 26 models remain (bl and tl). rock_5 stays because the desert's small rocks use it.
 - Note: Claude Code built the prop prefabs from fully unpacked copies of the pack prefabs, so they only depend on the pack's FBX meshes, materials and textures, not on the pack's own prefabs.
+
+6-12
+
+Icons added. underestimated just how much would be cut off, so the icon doesn't present very well on the home screen
