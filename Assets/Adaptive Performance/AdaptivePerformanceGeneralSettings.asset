@@ -47,7 +47,7 @@ MonoBehaviour:
   Values:
   - {fileID: 8625143346564906865}
   - {fileID: -7895233423235618033}
-  m_EnableAdaptivePerformance: 1
+  m_EnableAdaptivePerformance: 0
   m_Version: 6000.3
 --- !u!114 &2403611878679748
 MonoBehaviour:

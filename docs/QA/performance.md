@@ -23,6 +23,7 @@ Survey testers also ran the game on a Galaxy S23, S24, S24 Ultra, A55 and an Hon
 | Memory footprint           | **221 MB** total PSS (build 0.8.0); textures 4.7 MB, audio 5.7 MB, managed heap 16.4 MB                | [Baseline](../CA2/baseline/Performance_Baseline.md)                      |
 | GC allocations per frame   | **0 B** in gameplay (pools; no per-frame `Debug.Log` or string building)                               | [Baseline](../CA2/baseline/Performance_Baseline.md)                      |
 | Cold / warm start          | ~3.5 s to interactive / 99 ms                                                                          | [Test plan](test-plan.md)                                                |
+| Cold start, final build    | **349 ms** TotalTime on the A13 (1.0.0, ARMv7 APK, versionCode 15, 06-12-2026). **372 ms** on the Galaxy A12 (SM-A127F, Android 13, ARM64 APK, versionCode 15) | [Release checklist](release-checklist.md#part-d-sideload-and-verify) |
 
 ## Thermal notes
 
