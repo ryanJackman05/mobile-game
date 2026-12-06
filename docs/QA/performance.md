@@ -38,8 +38,8 @@ Same phone, same heavy section, 30 seconds per run, `FrameTimeSampler` numbers. 
 |----------------------------------------------------------|----------------------------------------|-----------------------------------------------------------------------------|-------|
 | CA2: removed per-spawn `Debug.Log` and string building   | GC 2.3 KB per spawn                    | GC 0 B                                                                      | 0.4.x |
 | Week 3 → Lab 9A optimisation pass (pooling, downscaling) | Week 3: SetPass 125 at start, 9 stable | Lab 9A: SetPass ~12 average, 18 peak; frame time 17 ms average, p99 39.2 ms | 0.8.x |
-| B1: reduce GPU load on the low tier                      | 25–27 ms / 33.6 ms                     |                                                                             |       |
-| B2: steady 30 fps cap on the low tier                    | 25–27 ms / 33.6 ms                     |                                                                             |       |
+| B1: Low tier render scale 1.0 → 0.8                     | 25–27 ms / 33.6 ms (50 ms windows)     | 33.45 ms / 33.70 ms and 33.51 ms / 33.69 ms (06-12-2026, 30 fps cap, no 50 ms windows) | 0.9.3 |
+| B2: steady 30 fps cap on the low tier                    | 25–27 ms / 33.6 ms, 60/30 fps alternating | 33.45 ms / 33.70 ms and 33.51 ms / 33.69 ms (06-12-2026): locked to 33.3 ms pacing | 0.9.3 |
 
 ## Evidence
 

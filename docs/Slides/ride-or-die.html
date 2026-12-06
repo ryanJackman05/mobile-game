@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ride or Die: project presentation</title>
+<style>
+  @page { size: 1600px 900px; margin: 0; }
+  :root {
+    --asphalt: #17181b;
+    --asphalt-2: #222428;
+    --line: #f2b705;      /* road centre-line yellow */
+    --blood: #e0201b;     /* icon red */
+    --sand: #d8b46a;
+    --text: #f3efe6;
+    --muted: #a9a59c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #000; }
+  body { font-family: "Segoe UI", system-ui, sans-serif; color: var(--text);
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide { width: 1600px; height: 900px; position: relative; overflow: hidden;
+           background: var(--asphalt); page-break-after: always; break-after: page; }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  h1, h2, .num, .kicker, .tile b { font-family: Bahnschrift, "DIN Alternate", "Arial Narrow", sans-serif; }
+  .kicker { color: var(--line); text-transform: uppercase; letter-spacing: .22em; font-size: 20px; font-weight: 600; }
+  h2 { font-size: 64px; font-weight: 700; line-height: 1.02; margin-top: 10px; letter-spacing: -.01em; }
+  p, li { font-size: 22px; line-height: 1.45; }
+  .muted { color: var(--muted); }
+  /* dashed centre line motif */
+  .lane { position: absolute; left: 0; right: 0; bottom: 0; height: 8px;
+          background: repeating-linear-gradient(90deg, var(--line) 0 70px, transparent 70px 110px); opacity: .9; }
+  .pageno { position: absolute; right: 48px; bottom: 26px; font-size: 16px; color: var(--muted); letter-spacing: .12em; }
+  .pad { position: absolute; inset: 70px 80px 60px 80px; }
+  img.shot { display: block; width: 100%; border-radius: 10px; box-shadow: 0 18px 50px rgba(0,0,0,.55); }
+  .cap { font-size: 16px; color: var(--muted); margin-top: 10px; }
+  ul.clean { list-style: none; }
+  ul.clean li { padding-left: 30px; position: relative; margin-bottom: 14px; }
+  ul.clean li::before { content: ""; position: absolute; left: 0; top: 13px; width: 14px; height: 4px; background: var(--line); }
+  b.hl { color: var(--line); font-weight: 600; }
+
+  /* ---------- 1. Title ---------- */
+  .s1 .bg { position: absolute; inset: 0; background: url("../store/feature-1024x500.png") center/cover; }
+  .s1 .shade { position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(15,15,17,.96) 0%, rgba(15,15,17,.85) 38%, rgba(15,15,17,.15) 70%, rgba(15,15,17,0) 100%); }
+  .s1 .content { position: absolute; left: 90px; top: 80px; width: 760px; }
+  .s1 .icon { width: 104px; height: 104px; border-radius: 26px; box-shadow: 0 10px 30px rgba(0,0,0,.6); }
+  .s1 h1 { font-size: 150px; line-height: .92; font-weight: 800; letter-spacing: -.02em; margin-top: 34px; text-transform: uppercase; }
+  .s1 h1 span { color: var(--blood); }
+  .s1 .tag { font-size: 32px; margin-top: 26px; line-height: 1.3; }
+  .s1 .meta { margin-top: 44px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .chip { font-size: 18px; padding: 8px 16px; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; background: rgba(0,0,0,.35); }
+  .s1 .by { position: absolute; left: 90px; bottom: 34px; font-size: 18px; color: var(--muted); letter-spacing: .08em; }
+
+  /* ---------- 2. Core loop ---------- */
+  .loop { display: flex; align-items: stretch; gap: 0; margin-top: 46px; }
+  .step { flex: 1; background: var(--asphalt-2); border-radius: 12px; padding: 22px 22px 24px; border-top: 5px solid var(--line); }
+  .step .num { font-size: 44px; font-weight: 700; color: var(--line); line-height: 1; }
+  .step h3 { font-size: 26px; margin: 10px 0 8px; }
+  .step p { font-size: 18px; color: #d6d2c8; line-height: 1.4; }
+  .step.lose { border-top-color: var(--blood); }
+  .step.lose .num { color: var(--blood); }
+  .arrow { width: 46px; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 30px; }
+  .meta-loop { margin-top: 26px; display: flex; align-items: center; gap: 18px; padding: 18px 24px; border: 2px dashed rgba(242,183,5,.5); border-radius: 12px; font-size: 21px; }
+  .meta-loop .ret { font-size: 34px; color: var(--line); }
+  .s2 .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 34px; }
+  .s2 .shots img { height: 250px; object-fit: cover; }
+
+  /* ---------- 3. Polished lane ---------- */
+  .s3 .grid { display: grid; grid-template-columns: 900px 1fr; gap: 56px; margin-top: 34px; }
+  .s3 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+  .s3 .pair img { height: 220px; object-fit: cover; }
+  .s3 ul.clean li { font-size: 20px; }
+
+  /* ---------- 4. Performance ---------- */
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 34px; }
+  .tile { background: var(--asphalt-2); border-radius: 12px; padding: 20px 22px; }
+  .tile b { display: block; font-size: 52px; font-weight: 700; color: var(--line); line-height: 1; }
+  .tile b small { font-size: 24px; color: var(--text); font-weight: 600; margin-left: 4px; }
+  .tile span { display: block; font-size: 17px; color: #d6d2c8; margin-top: 8px; line-height: 1.35; }
+  .tile.warn b { color: #ff7a59; }
+  .s4 .grid { display: grid; grid-template-columns: 1fr 560px; gap: 48px; }
+  .crop { width: 560px; height: 401px; border-radius: 10px; background: #fff url("../CA3/perf/perfetto_screenshot.png") no-repeat;
+          background-size: 1333px auto; background-position: -769px -339px; box-shadow: 0 18px 50px rgba(0,0,0,.55); }
+  .thermal { margin-top: 26px; background: linear-gradient(90deg, rgba(224,32,27,.18), rgba(224,32,27,0)); border-left: 5px solid var(--blood); padding: 16px 22px; border-radius: 0 10px 10px 0; }
+  .thermal p { font-size: 19px; }
+
+  /* ---------- 5. Problems ---------- */
+  .probs { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 38px; }
+  .prob { background: var(--asphalt-2); border-radius: 14px; padding: 36px 38px; }
+  .prob h3 { font-family: Bahnschrift, sans-serif; font-size: 36px; font-weight: 700; margin-bottom: 18px; }
+  .row { display: grid; grid-template-columns: 120px 1fr; gap: 14px; margin-bottom: 24px; }
+  .row .lbl { font-family: Bahnschrift, sans-serif; text-transform: uppercase; letter-spacing: .14em; font-size: 15px; padding-top: 5px; font-weight: 600; }
+  .row .lbl.p { color: #ff7a59; } .row .lbl.c { color: var(--muted); } .row .lbl.f { color: #7fd17f; }
+  .row p { font-size: 22px; line-height: 1.42; }
+  code { font-family: Consolas, monospace; font-size: .9em; background: rgba(255,255,255,.08); padding: 1px 6px; border-radius: 4px; }
+  .status { margin-top: 10px; font-size: 18px; color: var(--muted); border-top: 1px solid rgba(255,255,255,.1); padding-top: 14px; }
+
+  /* ---------- 6. Lessons ---------- */
+  .s6 .bg { position: absolute; right: 0; top: 0; bottom: 0; width: 560px; background: url("../store/screenshots/4_jump.png") 42% center/cover; }
+  .s6 .bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--asphalt) 0%, rgba(23,24,27,.2) 40%, rgba(23,24,27,0) 100%); }
+  .lessons { margin-top: 40px; width: 900px; }
+  .lesson { display: grid; grid-template-columns: 70px 1fr; gap: 10px; margin-bottom: 26px; }
+  .lesson .num { font-size: 48px; font-weight: 700; color: var(--line); line-height: 1; }
+  .lesson h3 { font-size: 25px; margin-bottom: 4px; }
+  .lesson p { font-size: 19px; color: #d6d2c8; line-height: 1.42; }
+</style>
+</head>
+<body>
+
+<!-- 1. HOOK / PITCH -->
+<section class="slide s1">
+  <div class="bg"></div><div class="shade"></div>
+  <div class="content">
+    <img class="icon" src="../store/icon-512.png" alt="Ride or Die icon">
+    <h1>Ride<br>or <span>Die</span></h1>
+    <p class="tag">Who will last longer: the zombie horde, or your gasoline?</p>
+    <p class="tag muted" style="font-size:24px;margin-top:14px">An endless runner for Android. Drive a pickup down a highway overrun by the dead, shake off the ones that leap on, and see how far you get.</p>
+    <div class="meta">
+      <span class="chip">Android · landscape</span>
+      <span class="chip">Unity 6 · URP · Vulkan</span>
+      <span class="chip">No ads · no IAP</span>
+    </div>
+  </div>
+  <div class="by">Mobile Game Development · Endless Runner · Ryan Jackman</div>
+  <div class="lane"></div>
+</section>
+
+<!-- 2. CORE LOOP -->
+<section class="slide s2">
+  <div class="pad">
+    <div class="kicker">Core loop</div>
+    <h2>Steer, survive, shake them off</h2>
+    <div class="loop">
+      <div class="step"><div class="num">01</div><h3>Steer</h3><p>Hold the left or right half of the screen. Speed creeps up the whole run.</p></div>
+      <div class="arrow">›</div>
+      <div class="step"><div class="num">02</div><h3>Dodge</h3><p>Wrecks, tyres, barriers and ramps. A head-on hit, a flip or leaving the road ends the run.</p></div>
+      <div class="arrow">›</div>
+      <div class="step"><div class="num">03</div><h3>Shake off</h3><p>Zombies leap on and drain health. Hold a hard turn, or scrape them off on an obstacle.</p></div>
+      <div class="arrow">›</div>
+      <div class="step"><div class="num">04</div><h3>Repair</h3><p>Repair boxes sit in hard-to-reach spots on obstacles and restore 30 health.</p></div>
+      <div class="arrow">›</div>
+      <div class="step lose"><div class="num">05</div><h3>Crash</h3><p>Distance becomes the score; beat your best.</p></div>
+    </div>
+    <div class="meta-loop"><span class="ret">↺</span><span><b class="hl">Between runs:</b> coins earned on the road buy <b>Max health +10</b> on the menu, then <b>RIDE</b> again. No timers, no pop-ups, no purchase prompts during play.</span></div>
+    <div class="shots">
+      <img class="shot" src="../store/screenshots/2_pickup.png" alt="Zombies clinging to the truck">
+      <img class="shot" src="../store/screenshots/1_basic.png" alt="Truck approaching a zombie and a ramp">
+    </div>
+  </div>
+  <div class="pageno">02</div>
+  <div class="lane"></div>
+</section>
+
+<!-- 3. POLISHED LANE -->
+<section class="slide s3">
+  <div class="pad">
+    <div class="kicker">One polished lane</div>
+    <h2>The desert highway</h2>
+    <div class="grid">
+      <div>
+        <img class="shot" src="../store/screenshots/3_turn.png" alt="Desert biome, truck turning with a zombie on the door" style="height:380px;object-fit:cover">
+        <div class="pair">
+          <img class="shot" src="../store/feature-1024x500.png" alt="Feature graphic">
+          <img class="shot" src="../store/screenshots/4_jump.png" alt="Truck clipping a ramp">
+        </div>
+      </div>
+      <div>
+        <ul class="clean">
+          <li><b class="hl">Data-driven dressing.</b> A <code>BiomeDefinition</code> asset holds sky, fog, ambient colours and "roadside bands" of cacti, rocks and poles, spawned from pools.</li>
+          <li><b class="hl">Realistic, cheap props.</b> Swapped a toy-like low-poly set for 9 saguaro variants (350–820 tris, 512 px textures) and 36–64 tri rocks.</li>
+          <li><b class="hl">Sky that faces forward.</b> HDRI rotated 240° so the open plain and mountains sit ahead; gradient ambient sampled from it, no bake.</li>
+          <li><b class="hl">Seamless exit.</b> Every 1,500 m a tunnel arrives; the biome swaps to rural while the camera is inside. I added rock faces to hide the seams.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="pageno">03</div>
+  <div class="lane"></div>
+</section>
+
+<!-- 4. PERFORMANCE / THERMALS -->
+<section class="slide s4">
+  <div class="pad">
+    <div class="kicker">Performance &amp; thermals</div>
+    <h2>Measured on a Galaxy A13</h2>
+    <p class="muted" style="margin-top:10px;font-size:19px">Target device: Mali-G52, 4 GB RAM, Android 14, 60 Hz. Release build 0.9.3, heavy section, Perfetto + <code>FrameTimeSampler</code>.</p>
+    <div class="grid">
+      <div>
+        <div class="tiles">
+          <div class="tile"><b>0<small>B</small></b><span>GC allocations per frame in gameplay (pooling, no per-frame logs)</span></div>
+          <div class="tile"><b>221<small>MB</small></b><span>Total PSS. Textures 4.7 MB, audio 5.7 MB</span></div>
+          <div class="tile"><b>18</b><span>SetPass calls per frame, SRP Batcher (125 in week 3)</span></div>
+          <div class="tile warn"><b>25–27<small>ms</small></b><span>Average frame time; p99 33.6 ms</span></div>
+          <div class="tile warn"><b>GPU</b><span>bound: ~26–33 ms GPU vs ~21 ms CPU</span></div>
+          <div class="tile"><b>3.5<small>s</small></b><span>Cold start to interactive; 99 ms warm</span></div>
+        </div>
+        <div class="thermal">
+          <p><b>Thermals.</b> 10-minute soak: battery 28.1 → 31.0 °C, mean frame time 19.8 → 20.2 ms. Adaptive Performance raises <code>ThrottlingImminent</code> at level ~0.85–0.88 after several minutes; <code>DeviceTier</code> + a 30 fps cap and lower render scale on the Low tier are there to cut GPU load and heat.</p>
+        </div>
+      </div>
+      <div style="padding-top:34px">
+        <div class="crop" role="img" aria-label="Perfetto histogram of Gfx.PresentFrame durations"></div>
+        <p class="cap">Perfetto, <code>Gfx.PresentFrame</code>: two humps at ~10 ms and ~19–27 ms. Frames flip between 60 and 30 fps pacing, which reads as judder.</p>
+      </div>
+    </div>
+  </div>
+  <div class="pageno">04</div>
+  <div class="lane"></div>
+</section>
+
+<!-- 5. TOUGH PROBLEMS -->
+<section class="slide s5">
+  <div class="pad">
+    <div class="kicker">Tough problems</div>
+    <h2>Two bugs worth the hunt</h2>
+    <div class="probs">
+      <div class="prob">
+        <h3>Judder on the target phone</h3>
+        <div class="row"><div class="lbl p">Problem</div><p>Average sat at 37–40 fps with p99 pinned at 33.6 ms. Frames alternated between 60 and 30 fps pacing, so motion stuttered even when the average looked fine.</p></div>
+        <div class="row"><div class="lbl c">Cause</div><p><code>DeviceTier</code> set 30 fps on the Low tier, but <code>PerformanceMode</code> and <code>MobileBootstrap</code> each set it back to 60, and render scale was forced to 1.0.</p></div>
+        <div class="row"><div class="lbl f">Fix</div><p>One owner for frame rate: <code>PerformanceMode</code>. Low tier now runs a steady 30 fps at 0.8 render scale (0.7 in High FPS mode).</p></div>
+        <p class="status">Fixed in code; device re-test pending.</p>
+      </div>
+      <div class="prob">
+        <h3>Timers that kept running in the background</h3>
+        <div class="row"><div class="lbl p">Problem</div><p>Pause during the game-over slow-down or results delay (Home, Back, notification shade) and both kept ticking. Back and the shade also skipped saving.</p></div>
+        <div class="row"><div class="lbl c">Cause</div><p>Back and the shade never reach <code>OnApplicationPause</code>, and the timers didn't listen for pause at all.</p></div>
+        <div class="row"><div class="lbl f">Fix</div><p><code>ResumeGuard</code> pattern with Awaitables: cancel on pause, save player data, restart once on Resume if unfinished.</p></div>
+        <p class="status">Verified on device: resume matrix 6 / 6 (Home, call, shade, lock, rotation, process death).</p>
+      </div>
+    </div>
+  </div>
+  <div class="pageno">05</div>
+  <div class="lane"></div>
+</section>
+
+<!-- 6. LESSONS LEARNED -->
+<section class="slide s6">
+  <div class="bg"></div>
+  <div class="pad">
+    <div class="kicker">Lessons learned</div>
+    <h2>What I'd keep doing<br>and what I'd change</h2>
+    <div class="lessons">
+      <div class="lesson"><div class="num">1</div><div><h3>Measure after the art lands</h3><p>Early numbers flattered the game: most assets arrived late. Only post-freeze captures on the A13 told the truth.</p></div></div>
+      <div class="lesson"><div class="num">2</div><div><h3>One owner per setting</h3><p>Three scripts fighting over the frame rate caused the judder. Global state needs exactly one place that writes it.</p></div></div>
+      <div class="lesson"><div class="num">3</div><div><h3>Pool from day one</h3><p>The object pool I wrote early is why gameplay allocates 0 B per frame, and it scaled to roadside props and biomes.</p></div></div>
+      <div class="lesson"><div class="num">4</div><div><h3>Steady work beats a late sprint</h3><p>Missions and zombie variants were cut. Keeping up with labs week to week would have left time for them.</p></div></div>
+      <div class="lesson"><div class="num">5</div><div><h3>AI is a tool, not the author</h3><p>Claude Code sped up editor work and debugging; I reviewed, play-tested on device and corrected all of it.</p></div></div>
+    </div>
+  </div>
+  <div class="pageno">06</div>
+  <div class="lane"></div>
+</section>
+
+</body>
+</html>

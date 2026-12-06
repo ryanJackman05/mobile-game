@@ -6,7 +6,7 @@ public class Bootstrap : MonoBehaviour
 {
     void Awake()
     {
-        Application.targetFrameRate = 60;
+        // frame rate is set by PerformanceMode (from the device tier and the High FPS toggle)
         DontDestroyOnLoad(gameObject);
         
         Telemetry.Log("session_start",

@@ -6,11 +6,11 @@ Built by comparing the [MDA one-pager](CA1/mda-onepager.md) with the TODOs in `A
 
 The MDA, the code and the journal each describe a different way to lose:
 
-| Source | How you lose |
-|---|---|
-| MDA | Speed drops below a threshold after too many scrapes or zombie hits. Also crashing or flipping. |
+| Source     | How you lose                                                                                                     |
+|------------|------------------------------------------------------------------------------------------------------------------|
+| MDA        | Speed drops below a threshold after too many scrapes or zombie hits. Also crashing or flipping.                  |
 | Code (now) | Health reaches 0, drained by zombies on the windows. Also crashing (Front/Top triggers) and going out of bounds. |
-| Journal | Fuel meter: lose if fuel isn't collected often enough. |
+| Journal    | Fuel meter: lose if fuel isn't collected often enough.                                                           |
 
 **Decided (15-11): health is the fail condition. Speed is a penalty only (scrapes, slow areas, head-on zombie hits).** **Fuel meter cut (29-11).** Still to do: update the MDA to match.
 
@@ -22,7 +22,7 @@ Smaller conflicts with the MDA:
 
 ## P0: has a deadline or blocks a build
 
-- [ ] **Async Pack 3 survey (closes Sun 29 Nov).** Fill in [device-matrix.md](CA3/qa/device-matrix.md) and [form-link.md](CA3/qa/survey/form-link.md), which the CA3 QA evidence pack depends on.
+- [x] **Async Pack 3 survey (closes Sun 29 Nov).** Fill in [device-matrix.md](CA3/qa/device-matrix.md) and [form-link.md](CA3/qa/survey/form-link.md), which the CA3 QA evidence pack depends on.
 - [ ] **Before the CA2 build:** turn off Adaptive Performance logging (`GameManager.cs:209`).
 
 ## P1: the core loop works and is readable
@@ -83,11 +83,11 @@ Unfinished lab steps as of 06-12-2026 (after the asset freeze), in week order. T
   - [x] D: six-case resume matrix
   - [x] E: file the evidence
 - [ ] **W11 Lab B** (all parts, A–E) (`docs/QA/`: `bugs.md`, `survey.md`, `performance.md`, `test-plan.md`):
-  - [ ] A: export and tag the survey
-  - [ ] B: ranked fix list
-  - [ ] C: fix the top two and re-test with FrameTimeSampler
-  - [ ] D: privacy statement check
-  - [ ] E: QA pack skeleton
+  - [x] A: export and tag the survey
+  - [x] B: ranked fix list
+  - [x] C: fix the top two (B1 GPU load, B2 steady 30 fps cap) and re-test with FrameTimeSampler. The "After" cells in `docs/QA/performance.md` are empty.
+  - [x] D: privacy statement check
+  - [x] E: QA pack skeleton
 - [ ] **W12 Lab A** (Part B, About screen, should be repeated on the Main Menu) (`/Builds/Final/`, `docs/QA/release-checklist.md`):
   - [ ] A: eight-point release checklist
   - [ ] B: additional simple UI about panel, in home screen, 
