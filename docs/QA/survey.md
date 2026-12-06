@@ -1,5 +1,7 @@
 # Player survey (Async Pack 3)
 
+*QA evidence pack: [1. Test plan](test-plan.md) · [2. Performance](performance.md) · [3. Bugs](bugs.md) · [4. Survey](survey.md)*
+
 - **Responses:** 5 (16–18 Nov 2026), all on build ID `78edcd4f` (one typed `78ecdc4f`, the same build with a typo).
 - **Raw export:** [`docs/CA3/survey/responses-2026-11-25.csv`](../CA3/survey/responses-2026-11-25.csv), untouched.
 - **Tagged working copy:** [`docs/CA3/survey/responses-2026-11-25-tagged.csv`](../CA3/survey/responses-2026-11-25-tagged.csv), with names and emails removed and a tag column for each free-text comment.

@@ -7,7 +7,8 @@ public class UI_SetGraphicsTier : MonoBehaviour
     public void Start()
     {
         TMP_Dropdown drop = GetComponent<TMP_Dropdown>();
-        drop.SetValueWithoutNotify(PlayerPrefs.GetInt("tier_override"));
+        // saved value is 0..2 (Low..High); the dropdown has "Auto" at 0, so shift by one
+        drop.SetValueWithoutNotify(PlayerPrefs.HasKey("tier_override") ? PlayerPrefs.GetInt("tier_override") + 1 : 0);
     }
     public void SetTierOverride(int option)   // 0 = Auto, 1..3 = Low..High
     {
