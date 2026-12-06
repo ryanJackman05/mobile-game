@@ -4,8 +4,8 @@ public class MobileBootstrap : MonoBehaviour
 {
     void Awake()
     {
-        // Android defaults to 30 fps when targetFrameRate is -1.
-        Application.targetFrameRate = 60;
+        // Frame rate is set once by PerformanceMode in Boot (device tier + High FPS toggle).
+        // Setting 60 here used to undo the Low tier's 30 fps cap every time the Game scene loaded (bug B2).
         // vSyncCount is ignored on Android; keep it at 0.
         QualitySettings.vSyncCount = 0;
         // Keep the screen on while the game is in the foreground.

@@ -208,8 +208,8 @@ Review of requirements for CA2 (not including Labs)
 TODO DONE (15-11) I will add a new graphics mode for best performance that caps at 30, at a slightly lower resolution
 TODO DONE (15-11) Move Upgrade button to MainMenu, make it upgrade player's health OR damage resistance, link player health to fail condition, and make zombies damage the car
 TODO SO Zombies - DONE (behaviour in, see 15-11; animations + tuning left)
-TODO Fuel Meter; new player lose condition. If fuel is not collected often enough, player car Die()
-TODO Fuel item and Repair kit item. (Repair kit DONE 15-11; fuel not decided)
+TODO CUT (29-11) Fuel Meter; new player lose condition. If fuel is not collected often enough, player car Die()
+TODO Fuel item and Repair kit item. (Repair kit DONE 15-11; fuel CUT 29-11)
 
 14-11
 
@@ -274,3 +274,86 @@ Audio system.
 - 15 sound calls hooked into zombies, car, slow areas, pickups, coins, upgrades and the results panel. Shopping list and import settings in docs/audio.md.
 
 High score. Best distance is saved in PlayerPrefs (`highscore.distance`, HighScore.cs) at game over, and the results panel shows "Best 1234" or "New best!" through an optional Best Label on UI_ResultsMenu. Distance now only counts while playing, so the coast after a crash no longer adds to the score and the panel matches what was saved. level_gameOver logs `new_best`.
+
+26-11
+
+TODO Lab 10B skipped (A/B critique, revised assets, adaptive launcher icon, Pack 3 survey check). Return to it once the store assets exist.
+TODO Lab 10A screenshots not taken yet. The game doesn't have enough assets in to look its best, and the shots won't take long once it's ready for display (StoreShot + DebugShotButton, 4 to 6 shots at 9:16 or 16:9, crop the Development Build watermark).
+
+marking Tuesday 1st Dec as the "Asset Freeze". from this date on, there will be no new visuals (models, textures). This will leave enough time to tweak the game for performance, bugs, and to return to skipped lab steps.
+29-11
+
+CA3 planning. Compared the CA3 spec and the CA2 marking feedback with the project and wrote ActionList.md: a deadline-ordered checklist that links to KnownIssues.md. QA evidence pack issues are noted in KnownIssues and deferred until the survey is done. (Planning and the audit were done with Claude Code.)
+- About / Build Info screen: BuildStamp now shows the game title and the build date. The date is written to Resources/build_date.txt by an editor pre-build script (Assets/Editor/BuildDateStamp.cs), so no build settings change.
+- README AI disclosure rewritten: it said no AI was used for code, which no longer matched credits.md. It now lists ChatGPT (privacy statement template) and Claude Code (gameplay code, bug fixes, planning docs).
+- Fuel meter CUT. Health stays the only fail condition.
+- Asset cleanup: removed the three model .zip files from Assets, the old zombie1 model and its textures, two unused truck textures, and two leftover zombie models parked in the Game scene. One of those ran an Animator every frame while off-screen, which was wasted CPU in every performance capture so far.
+- Playtest bug fixed: press and hold to steer only worked if the finger moved. TapSwipeInput timed the hold with Touch.time, which only updates when the touch sends an event, so a still finger never reached holdMinTime. It now uses InputState.currentTime. Also removed a Debug.Log that allocated garbage on every frame of a hold. Checked in Play mode with a simulated stationary touch (steers while held, stops on release).
+- Found: pressing Play with the Game scene open (without Boot) disables GameManager, because NewGame() reads Wallet.wallet before it exists. Builds are fine because Boot loads first. Noted in KnownIssues.
+- Planned a high-priority rework: replace the box and capsule-wheel car with the PROMETEO car controller, after the graphics pass and before tuning.
+
+30-11
+
+Graphics pass prep. Claude Code wrote docs/art.md, an asset shopping list in the same style as docs/audio.md: obstacle replacements (Must), desert dressing, and a new rural biome (grass, trees, hedges, guard rails, signs, a few buildings, overcast sky), with a mobile budget (props under 1-2k triangles, larger pieces under 5k, textures 512-1024, little alpha foliage, since the A13 is GPU-bound). I found, downloaded and imported most of the assets myself the same evening.
+TODO (low priority) the privacy statement should explain the INTERNET permission, or better, the permission should be removed from the build.
+
+01-12
+
+Asset import pass (asset freeze day). Done with Claude Code: it installed glTFast, extracted the archives, made the URP materials, converted the built-in shaders and set the texture caps. I made the glTF prefabs, picked the tree pack and darkened its material, and cut the farmhouse.
+- Several downloads didn't show up as models. Unity has no built-in glTF importer, so the barn, police sign and ramp (.glb/.gltf) needed the glTFast package. The jersey barrier and both rusty cars were still inside .zip/.rar archives. The desert pack's .blend files import empty without Blender, so they were removed in favour of the OBJ versions.
+- Made URP materials for the props (Assets/Materials/Props) and set import scales (rusty cars, barrier). The barn rendered black because its glTF material was fully metallic with no metal map.
+- 95 materials in the Asset Store packs (Polygon Trees, Urban American vehicles) used built-in-pipeline shaders and rendered magenta in URP. Converted them to URP Lit / Simple Lit.
+- Capped 47 new textures for Android (512 for guardrail, tyres and barrier, 1024 for the rest). The guardrail came with three 4K maps for a 524-triangle rail.
+- Trees: Polygon Trees looked good but was far too heavy for the A13 (15k-90k triangles per tree, still 4k-25k at the lowest LOD). Switched to the Free Trees pack (0.9-2k triangles, one shared material, darkened to a muted olive) and removed the leafy Polygon Trees trees (pack went from 47 MB to 16 MB). Kept its rocks, shrubs and dead trees.
+- Cut the farmhouse (about 250 separate meshes, so about 250 draw calls) to save time. It can be replaced later.
+- Removed the package sample scenes (PROMETEO and Urban American demos).
+- Remaining asset work (prefabs, scales, skyboxes, fog, signs) is listed in ActionList 2a.
+
+Obstacle rebuild (graphics pass, phase 1, implemented by Claude Code under my direction; I set up the kicker ramp and asked to keep the upturned car on the ramp & container). Every obstacle now keeps its art under a "Visual" child with no colliders, and collision is simple boxes on the Obstacle layer, so swapping art can't change how the game plays.
+- wall: pair of jersey barriers. The collision box is 1.4 m tall even though the barrier is 0.8 m, so the front crash trigger can't pass over it.
+- gap1: two angled rusty wrecks with the same ~2.9 m gap as before, and the repair box in the middle. Their transparent drop-shadow quads are switched off for now.
+- ramp: the upturned-car ramp is replaced by the wooden kicker ramp, and the slope collider is fitted under it. The ramp & container keeps the upturned car (it's distinct from the front, and it looks great).
+- New obstacles: the police "road closed" sign (narrow, like the old barrel wall) and two tyre stacks, built from just the stack mesh instead of the whole 8k-triangle tyre sheet.
+- Checked in Play mode: all six spawn and sit on the road at the right height, and there are no new errors.
+
+Sky and fog (graphics pass, phase 2, implemented by Claude Code; I tilted the camera and adjusted the skybox myself).
+- Skyboxes from the Poly Haven HDRIs, moved to Textures/Sky, Android max 1024, panoramic skybox materials in Materials/Sky. The HDRIs are ground-level photos with real scenery below the horizon (a palace, a lake, a road), but the game only ever looks forward, so each sky is rotated to put its best part ahead: goegap at 240 degrees (open desert plain, distant mountains) and soliltude at 0 degrees (overcast, tree line) for the rural biome.
+- Ambient light switched from Skybox to Gradient (trilight), with colours sampled from the sky. The scenes had never had lighting baked, so Skybox ambient was still using Unity's default sky. Gradient needs no bake and can be changed at runtime when the biome switches.
+- Linear fog in the Game scene (start 30 m, end 110 m, sand-coloured haze) to fade objects in near the spawn distance (about 92 m from the camera).
+- Fog is optional: FogSetting (PlayerPrefs "fog", on by default) switches it off on scene load, with a "Fog" toggle on the main menu above High FPS Mode.
+- Found while testing: the gameplay camera is tilted down so far that the horizon is off screen, so the sky isn't visible during play. It only affects the ambient colours.
+
+Roadside dressing (graphics pass, phase 3, implemented by Claude Code: BiomeDefinition, RoadsideSpawner and the prop prefabs).
+- New BiomeDefinition asset (Data/Biomes/Desert and Rural): the biome's look (sky, fog, ambient colours, ground and road materials) plus "roadside bands", each a list of prefabs with a distance from the road edge, spacing, chance per side, scale range, and whether it lines up with the road.
+- New RoadsideSpawner in the Game scene spawns the bands on both sides from pools, pre-fills the visible stretch at the start of every round, and has SetBiome() ready for the biome switch. Telephone poles moved out of GameManager into this system (the poles band).
+- 21 roadside prop prefabs in Prefabs/Props/Shared, Desert and Rural, all wrapped the same way: MoveWithWorld on the root, model grounded and centred, colliders and LOD groups stripped. Polygon Trees shrubs and bare trees use a single low LOD mesh (2.3-3k triangles). Far props don't cast shadows.
+- Desert: poles, scrub (cacti, dead trees, rocks), occasional wrecks/tyre piles/bones, far rocks and palms. Rural: poles, a continuous guardrail (10 m segments every 10 m), shrubs, trees, debris, a far tree line and an occasional barn. New grass ground material from ambientCG Grass004.
+- About 23 props are active at once in the desert. Editor frame time was unchanged (~17-18 ms); still needs measuring on the A13.
+- Bug on the way: the spawner's biome reference didn't save when it was set in the same step that created the asset, so the first desert test spawned nothing. Fixed by assigning it again in a separate step.
+
+Desert re-dress (my call; I found the cactus pack and imported Kyle's Rock Pack, and Claude Code built the prefabs, updated the biome bands and removed the old assets). The first desert set looked toy-like next to the photo-textured road, sky and wrecks: the OpenGameArt low-poly desert pack (bright flat palette colours) plus Polygon Trees' flat-coloured rocks.
+- Replaced with a realistic cactus pack (9 saguaro variants, 350-820 triangles, textures capped at 512) and Kyle's Rock Pack: sandstone boulder_5/rock_5 (bl and tl colourways) for the desert, and mossy boulder_2/rock_2 for the rural biome. Kyle's rocks are only 36-64 triangles each; their 2048 atlases are capped at 1024.
+- Desert bands now: poles, cacti, small sandstone rocks, sparse bare trees, wrecks/tyres/fallen trunks, and large far boulders. The rural debris band uses mossy rocks, plus a new "field boulders" band.
+- Removed the desert pack, the Polygon Trees rocks, and Kyle's unused snowy/arid/mossy-2 textures (Kyle's pack went from 64 MB to 15 MB). A dependency check caught that two new cactus prefabs reused old file names, so those weren't deleted.
+
+Biome switch (graphics pass, phase 4, implemented by Claude Code; I chose the tunnel model).
+- New BiomeManager in the Game scene. Every 1500 m it sends a tunnel hill down the road. The biome changes while the camera is inside the tunnel: sky, ground and road materials, and the roadside set swap there, and fog and ambient colours blend over about 1.2 s. Desert and rural loop, and every new round starts in the desert.
+- The tunnel model (american_road_through_tunnel.glb, about 8.7k triangles, 12 parts): its road is a 6 m hump, but our road is flat, so the model is lowered until the tunnel floor sits at road level and its own road surfaces are hidden. It's scaled x0.038 so the ceiling (7.4 m) clears the camera (5.5 m). URP Lit copies of its materials, no shadows. 7 parts and about 6.2k triangles are visible.
+- The cutting's banks run about 100 m either side of the tunnel, so roadside props are held off for that whole stretch (nothing clips into the banks). Obstacles and zombies are only held off for the tunnel itself, so the cutting still has gameplay. BiomeManager moves the tunnel itself rather than using MoveWithWorld, which would switch the 200 m object off while half of it was still in view.
+- RoadsideSpawner now keeps one set of pools per biome, so switching back and forth reuses objects instead of creating new ones every time. ScrollWithWorld can swap its material without the texture jumping.
+- Tested by forcing the switch and running at 30 m/s: 7 clean switches in about 10.5 km, no errors.
+
+Tunnel polish and tidy-up.
+- My own work: I spent some time modifying the tunnel. I added rock faces to hide the seams where the hill meets the flat ground, and re-enabled some tunnel objects that Claude (Claude Code) had disabled when it built the prefab. The result is a clean, satisfying transition between the biomes.
+- I recoloured the bare tree material, which rendered white and ghostly after the shader conversion. Rock and tree density hasn't been tuned yet (each band's spacing and chance in the biome assets).
+- Claude Code trimmed Kyle's Rock Pack at my request: it removed the flat plane and the tiny pebble models (rock_3, rock_6, rock_7), and the br/tr colourways of everything else. 26 models remain (bl and tl). rock_5 stays because the desert's small rocks use it.
+- Note: Claude Code built the prop prefabs from fully unpacked copies of the pack prefabs, so they only depend on the pack's FBX meshes, materials and textures, not on the pack's own prefabs.
+
+6-12
+
+Icons added. underestimated just how much would be cut off, so the icon doesn't present very well on the home screen
+Lab 11A: quality evaluation (traces and resume robustness). Write-ups and code changes done with Claude Code; I recorded the trace and the profiler captures and ran the resume tests on the phone.
+- Perfetto trace (`docs/CA3/perf/pace.pftrace`, release build on the A13, heavy section): the Lab B frame-time sampler gave an average of 27.07 ms (~37 fps) and a p99 of 33.64 ms over the trace window, settling to about 25 ms average afterwards. An average between 16.7 and 33.3 ms with p99 right on 33.3 ms means frames alternate between 60 fps and 30 fps pacing instead of holding either: uneven pacing. Adaptive Performance had already reported ThrottlingImminent (thermal level 0.88) just before recording. A 30 fps cap would likely give steadier frames on this phone.
+- AGI: the captures were taken but AGI crashed opening them on this device, so the Unity Profiler (attached to the Development Build) was used instead. Rendering module: 18 SetPass calls, 134.5k triangles, with batching done by the SRP Batcher. One camera. In a heavy 42.6 ms frame the main thread waited 15.8 ms in Gfx.WaitForPresentOnGfxThread, and the render thread was blocked 25.6 ms in GfxDeviceVK.Present, while URP's own CPU work was only 10.5 ms. Adaptive Performance agreed (GPU ~26-33 ms vs CPU ~21 ms). Bottleneck named: the GPU, roughly double the 16.7 ms budget. Fixes to try in Lab B: render scale, shadow casters, foliage and fog cost.
+- ResumeGuard pattern: added Assets/Scripts/Lifecycle/ResumeGuard.cs (the lab's boss-timer test, used for the Home-button test and then removed from the scene). Applied the same shape to my own timers: the game-over slow-down in GameManager now cancels on LifecycleGuard.PausedChanged(true), saves player data (wallet and PlayerPrefs, since Back and the notification shade never reach OnApplicationPause), and restarts only if it hadn't finished, with its token linked to Application.exitCancellationToken. The results-panel delay now holds while paused instead of counting through it. Both stop and resume correctly.
+- Resume matrix (`docs/CA3/qa/resume-tests.md`): Home, incoming call, notification shade, screen lock, rotation and process death all pass (6/6). "Saved data" means player data (coins, upgrade level, best distance, settings). Runs are not saved mid-play by design, so after process death the game restarts to the main menu with player data intact. Nothing broke, so there are no S1 or S2 entries for Lab B from this matrix.

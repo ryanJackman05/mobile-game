@@ -6,13 +6,13 @@ Built by comparing the [MDA one-pager](CA1/mda-onepager.md) with the TODOs in `A
 
 The MDA, the code and the journal each describe a different way to lose:
 
-| Source | How you lose |
-|---|---|
-| MDA | Speed drops below a threshold after too many scrapes or zombie hits. Also crashing or flipping. |
+| Source     | How you lose                                                                                                     |
+|------------|------------------------------------------------------------------------------------------------------------------|
+| MDA        | Speed drops below a threshold after too many scrapes or zombie hits. Also crashing or flipping.                  |
 | Code (now) | Health reaches 0, drained by zombies on the windows. Also crashing (Front/Top triggers) and going out of bounds. |
-| Journal | Fuel meter: lose if fuel isn't collected often enough. |
+| Journal    | Fuel meter: lose if fuel isn't collected often enough.                                                           |
 
-**Decided (15-11): health is the fail condition. Speed is a penalty only (scrapes, slow areas, head-on zombie hits).** Fuel not decided yet. Still to do: update the MDA to match.
+**Decided (15-11): health is the fail condition. Speed is a penalty only (scrapes, slow areas, head-on zombie hits).** **Fuel meter cut (29-11).** Still to do: update the MDA to match.
 
 Original recommendation: keep **health**. It's already wired to zombies and to the upgrade (`maxHealth` grows with level), and the MDA's repair pickup fits it. Drop fuel. Speed could become a penalty (scrapes slow you down) rather than a fail state. Once decided, update the MDA so the doc and the game agree.
 
@@ -22,7 +22,7 @@ Smaller conflicts with the MDA:
 
 ## P0: has a deadline or blocks a build
 
-- [ ] **Async Pack 3 survey (closes Sun 29 Nov).** Fill in [device-matrix.md](CA3/qa/device-matrix.md) and [form-link.md](CA3/qa/survey/form-link.md), which the CA3 QA evidence pack depends on.
+- [x] **Async Pack 3 survey (closes Sun 29 Nov).** Fill in [device-matrix.md](CA3/qa/device-matrix.md) and [form-link.md](CA3/qa/survey/form-link.md), which the CA3 QA evidence pack depends on.
 - [ ] **Before the CA2 build:** turn off Adaptive Performance logging (`GameManager.cs:209`).
 
 ## P1: the core loop works and is readable
@@ -64,6 +64,36 @@ Smaller conflicts with the MDA:
 - [ ] `UI_PerformanceModeToggle.cs:25`
 - [ ] `TapSwipeInput.cs:41`
 - [ ] `CA1/accessibility-pass.md`: "STILL TODO"
+
+## Labs to return to
+
+Unfinished lab steps as of 06-12-2026 (after the asset freeze), in week order. The output each lab expects is in brackets.
+
+- [x] **Lab 10A Part C:** store screenshots (StoreShot + DebugShotButton). The asset freeze has passed, so this is ready to do.
+- [ ] **Lab 10B** (all parts, A–E) (`docs/store/critique-notes.md`):
+  - [ ] A/B pairs
+  - [ ] Three critique rounds
+  - [ ] Two revised assets
+  - [x] Two-layer adaptive launcher icon (also needed for W12 checklist item 8)
+  - [ ] Pack 3 survey check
+- [x] **W11 Lab A** (all parts, A–E) (`docs/CA3/perf/`, `docs/CA3/qa/resume-tests.md`):
+  - [x] A: Perfetto trace
+  - [x] B: AGI capture of one heavy frame
+  - [x] C: ResumeGuard on every timed Awaitable
+  - [x] D: six-case resume matrix
+  - [x] E: file the evidence
+- [ ] **W11 Lab B** (all parts, A–E) (`docs/QA/`: `bugs.md`, `survey.md`, `performance.md`, `test-plan.md`):
+  - [x] A: export and tag the survey
+  - [x] B: ranked fix list
+  - [x] C: fix the top two (B1 GPU load, B2 steady 30 fps cap) and re-test with FrameTimeSampler. The "After" cells in `docs/QA/performance.md` are empty.
+  - [x] D: privacy statement check
+  - [x] E: QA pack skeleton
+- [ ] **W12 Lab A** (Part B, About screen, should be repeated on the Main Menu) (`/Builds/Final/`, `docs/QA/release-checklist.md`):
+  - [ ] A: eight-point release checklist
+  - [ ] B: additional simple UI about panel, in home screen, 
+  - [ ] C: final release-signed APK (ARM64, Development Build off)
+  - [ ] D: sideload on two phones and verify with `dumpsys`
+  - [ ] E: 90-second play-through capture
 
 ## Moved to CA3
 

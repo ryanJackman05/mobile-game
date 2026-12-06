@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem.EnhancedTouch;
+using UnityEngine.InputSystem.LowLevel;
 using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
 using TouchPhase = UnityEngine.InputSystem.TouchPhase;
 
@@ -19,17 +20,17 @@ public class TapSwipeInput : MonoBehaviour
         if (LifecycleGuard.IsPaused) return; // PAUSE MENU CHECK
 
         GameManager.current.playerCar.currentTurn = 0;
+        double now = InputState.currentTime; // same clock as Touch.startTime
         foreach (var t in Touch.activeTouches)
         {
             // Check for an ongoing hold
-            if (t.phase != TouchPhase.Ended) 
+            if (t.phase != TouchPhase.Ended && t.phase != TouchPhase.Canceled)
             {
-                // If it's been held long enough
-                if (t.time - t.startTime >= holdMinTime)
+                // If it's been held long enough. Measured against the current input time, not t.time:
+                // t.time only updates when the touch sends an event, so a finger held still never passed holdMinTime.
+                if (now - t.startTime >= holdMinTime)
                 {
-                    float xMag = ((t.screenPosition.x / Screen.width) - 0.5f) * 2;
-                    Debug.Log("Hold at " + t.screenPosition.x + '('+xMag+')');
-                    int lr = xMag > 0 ? 1 : -1;
+                    int lr = t.screenPosition.x > Screen.width * 0.5f ? 1 : -1;
                     GameManager.current.playerCar.currentTurn = lr;
                 }
                 continue; // Keep skipping the rest of the loop for active touches

@@ -17,4 +17,6 @@ R:\Unity Projects\mobile-game>adb shell dumpsys package com.ryanJackman.coolMobi
     versionCode=100005 minSdk=26 targetSdk=36
     versionName=0.8.0
 ```
-[![QR Code](version_screenshot.jpg)](Target-Url)
+
+### Build ID In-game
+[![Build ID In-game](version_screenshot.jpg)](Target-Url)

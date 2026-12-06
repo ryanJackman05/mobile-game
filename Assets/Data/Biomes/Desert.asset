@@ -1,0 +1,98 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03fbe666f987e0e4e9c1542f40d00f1b, type: 3}
+  m_Name: Desert
+  m_EditorClassIdentifier: Assembly-CSharp::BiomeDefinition
+  skybox: {fileID: 2100000, guid: 342a5bd5288761a43bcacb98ec514285, type: 2}
+  fogColor: {r: 0.615, g: 0.5, b: 0.36, a: 1}
+  fogStart: 30
+  fogEnd: 110
+  ambientSky: {r: 0.226, g: 0.309, b: 0.483, a: 1}
+  ambientEquator: {r: 0.476, g: 0.405, b: 0.314, a: 1}
+  ambientGround: {r: 0.544, g: 0.433, b: 0.31, a: 1}
+  groundMaterial: {fileID: 2100000, guid: 1f841acb2bfa12247b3974e46d491da4, type: 2}
+  roadMaterial: {fileID: 2100000, guid: 4b794ea5299ce674eb21581674a29796, type: 2}
+  roadside:
+  - name: Telephone poles
+    prefabs:
+    - {fileID: 9026837204118761788, guid: 87a21a6509aa46e47a59cec2cd943280, type: 3}
+    poolSize: 8
+    offset: {x: 1, y: 1}
+    spacing: {x: 30, y: 30}
+    chance: 1
+    bothSides: 1
+    alignToRoad: 1
+    scale: {x: 1, y: 1}
+  - name: Cacti
+    prefabs:
+    - {fileID: 3221370102214099781, guid: 513ac42152dd6e948a591ff868302d38, type: 3}
+    - {fileID: 5874542617617287535, guid: 4d77b5d05ad645d42a6429caad579d98, type: 3}
+    - {fileID: 8411433113961180795, guid: 19eeda4534ba16042bd04f50739efc85, type: 3}
+    - {fileID: 2356822104911204428, guid: 3d963a5c82c4b9d4bab0db7fccf4433c, type: 3}
+    - {fileID: 9031854504053682456, guid: 6d6e87d77856261408ce4b82fc037c82, type: 3}
+    - {fileID: 4113373271106093329, guid: a182a6d7d05fb6347ba30bdb15e5e9e9, type: 3}
+    - {fileID: 2637915078027406604, guid: 9d5395fcee270ac46807272cc0e34c5f, type: 3}
+    - {fileID: 3132150796762330518, guid: 098872e21520ba14db4d4f6a281a091b, type: 3}
+    - {fileID: 2141420391967487687, guid: 20f73a0f5812df6459b8e7d61296b80f, type: 3}
+    poolSize: 18
+    offset: {x: 1.5, y: 10}
+    spacing: {x: 30, y: 40}
+    chance: 0.6
+    bothSides: 1
+    alignToRoad: 0
+    scale: {x: 0.8, y: 1.1}
+  - name: Small rocks
+    prefabs:
+    - {fileID: 3573902483913543044, guid: fb1f9ad3981ca3b4d93eccee19067ae5, type: 3}
+    - {fileID: 2173121813177549388, guid: c1afc2be5e66707498aa9b44b4674418, type: 3}
+    poolSize: 14
+    offset: {x: 1, y: 8}
+    spacing: {x: 6, y: 12}
+    chance: 0.3
+    bothSides: 1
+    alignToRoad: 0
+    scale: {x: 2.5, y: 5}
+  - name: Bare trees
+    prefabs:
+    - {fileID: 2064842908063170190, guid: 5d5fb0f3772dca441ada3f84e9d7b42d, type: 3}
+    poolSize: 6
+    offset: {x: 4, y: 14}
+    spacing: {x: 25, y: 45}
+    chance: 0.5
+    bothSides: 1
+    alignToRoad: 0
+    scale: {x: 1.1, y: 1.6}
+  - name: Wrecks
+    prefabs:
+    - {fileID: 6571525455115798931, guid: 87bf8fdec2a5a9a4db72d8c32ae933ca, type: 3}
+    - {fileID: 6681815361560458105, guid: 11568e2511e72184a874c945d6d792d9, type: 3}
+    - {fileID: 6267590537306214484, guid: 8536ce2b4a74d5f4aaada1ede6fa802a, type: 3}
+    - {fileID: 3860788712239890957, guid: 7a5ec2d196502e84bbcde0420ac8e351, type: 3}
+    - {fileID: 7911931199513281087, guid: 88f0127008fbeb44fa6ec00672129a4d, type: 3}
+    poolSize: 6
+    offset: {x: 2, y: 8}
+    spacing: {x: 40, y: 90}
+    chance: 0.5
+    bothSides: 1
+    alignToRoad: 0
+    scale: {x: 1, y: 1.2}
+  - name: Far boulders
+    prefabs:
+    - {fileID: 3508664784140723878, guid: 860a614249a93ed4799e51963a1f136c, type: 3}
+    - {fileID: 7245342670186877360, guid: bcc6a3cd6d1587844af19415f20884c7, type: 3}
+    poolSize: 12
+    offset: {x: 10, y: 35}
+    spacing: {x: 10, y: 22}
+    chance: 0.8
+    bothSides: 1
+    alignToRoad: 0
+    scale: {x: 1.5, y: 4.5}

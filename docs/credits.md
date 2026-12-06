@@ -6,8 +6,13 @@ Pause
 https://opengameart.org/content/gui-pack
 
 ## Textures
-Road, Dirt:
+Road, Dirt, Grass:
 https://ambientcg.com
+
+Skybox
+https://polyhaven.com/a/soliltude
+https://polyhaven.com/a/nqweba_dawn
+https://polyhaven.com/a/goegap
 
 ## Sound
 
@@ -60,5 +65,47 @@ https://opengameart.org/content/container-0
 
 Toolbox
 https://opengameart.org/content/toolbox
+
+Jersey Barrier
+https://sketchfab.com/3d-models/simple-jersey-barrier-fa13a7690d5e467d8fd1ce0f389283d9
+
+Old Rusty Car 1&2
+https://sketchfab.com/3d-models/old-rusty-car-95baa20ebc5d4d2e869f0b549be838fe
+https://sketchfab.com/3d-models/old-rusty-car-2-544aa41de67b48cf89f8fcc2bb06e8f4
+
+ramp
+https://sketchfab.com/3d-models/low-poly-used-bike-ramp-2d81c48fda8d4b05863c378e68042d7b
+
+
+tire stack
+https://sketchfab.com/3d-models/low-poly-tires-ee5c23e22d754841ab101fa3f6f55a9e
+
+tree sprites
+https://opengameart.org/content/isometric-64x64-outside-tileset
+
+guardrail
+https://sketchfab.com/3d-models/guardrail-road-76e85683d30c4e6ba35da370467b7aa6
+
+barn
+https://sketchfab.com/3d-models/barn-x8CkEHnQRAa3IlcNwe0yMOR7FKC
+
+police standing sign
+https://sketchfab.com/3d-models/police-road-closed-sign-7b5d49abae8442e2a2d5d9bb0cb2243c
+
+cactus pack
+https://sketchfab.com/3d-models/cactus-pack-588596f1601d48e6ad4cb24b31c3f33c
+
+Tunnel
+https://sketchfab.com/3d-models/american-road-through-tunnel-2cf0e0e042ba48a1b9b70ce90c6cc6ec
+
+
+### added packages
+- Mobile Optimize-Free Low Poly Cars
+- UAA - City Props - Vehicles
+- Kyle's Rock Pack --- using materials:
+  - bl(2) - M_mossy_rocks_1,  
+  - bl(5) & tl(5) - M_sand_stone_rocks
+- Polygon Trees (shrubs, grass, dead trees only; leafy trees and rocks removed)
+- Free Trees (Darth_Artisan)
 
 ## Misc

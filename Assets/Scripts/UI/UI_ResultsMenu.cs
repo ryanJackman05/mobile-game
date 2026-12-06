@@ -29,8 +29,8 @@ public class UI_ResultsMenu : MonoBehaviour
 
     void Update()
     {
-        if (showTimer < 0f) return;
-        showTimer -= Time.unscaledDeltaTime; // unscaled: still counts if the game is paused meanwhile
+        if (showTimer < 0f || LifecycleGuard.IsPaused) return; // held while paused (Lab 11A): the delay continues after Resume
+        showTimer -= Time.unscaledDeltaTime;
         if (showTimer > 0f) return;
 
         showTimer = -1f;

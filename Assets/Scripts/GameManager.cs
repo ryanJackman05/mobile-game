@@ -14,7 +14,10 @@ public class GameManager : MonoBehaviour
     public bool LastRoundNewBest { get; private set; }
     public GameState state;
     public event System.Action<GameState> StateChanged;
-    private CancellationTokenSource _cts;
+    private CancellationTokenSource _cts; // the game-over slow-down; cancelled on pause and on a new round
+    private bool slowing;                 // slow-down started but not finished (restarted on resume)
+    private float slowRate;               // kept across pauses so a restart decelerates at the same rate
+    private bool pausedFlag;              // last pause state seen, so repeated PausedChanged calls are ignored
     private LifecycleGuard _lifecycleGuard;
 
     public TextMeshProUGUI scoreText;
@@ -22,7 +25,6 @@ public class GameManager : MonoBehaviour
     [SerializeField] private float startSpeed;
     [SerializeField] private float startWidth;
     [SerializeField] private Vector2 spawnDistanceRange;
-    [SerializeField] private float interPoleDistance;
     
     public static float currentSpeed; // what the world actually scrolls at (negative)
     private float baseSpeed;          // the difficulty ramp; currentSpeed recovers toward this after penalties
@@ -36,20 +38,37 @@ public class GameManager : MonoBehaviour
     
     float zombieDistance; // distance until next zombie spawn
     float obstacleDistance; // 
-    float poleDistance; // 
     
     private float roundStartTime;
     private int roundCoinsEarned;
     private int attempt;
 
-    private Pool zombiePool, obstaclePool, itemPool, propPool, telephonePolePool;
+    private Pool zombiePool, obstaclePool; // roadside scenery and telephone poles: RoadsideSpawner
     [SerializeField] GameObject zombiePrefab;
     [SerializeField] GameObject[] obstaclePrefabs; // todo perhaps convert to multiple small pools later, one for each specific obstacle type, and one large pool for basic props
-    [SerializeField] GameObject telephonePolePrefab;
 
     // public ObjectPool<item>
     // public ObjectPool<Obstacle> // 2 of each variant should be good
     
+    void OnEnable()  { LifecycleGuard.PausedChanged += OnPausedChanged; }
+    void OnDisable() { LifecycleGuard.PausedChanged -= OnPausedChanged; CancelSlowDown(); }
+
+    // Lab 11A Part C: Home, calls, Back and the notification shade all raise PausedChanged (the pause menu).
+    // On pause: cancel every running Awaitable and save. On resume: restart only what hadn't finished.
+    void OnPausedChanged(bool paused)
+    {
+        if (paused == pausedFlag) return; // a repeat, or the launch-time "false"
+        pausedFlag = paused;
+        if (paused)
+        {
+            CancelSlowDown();
+            if (Wallet.wallet != null) WalletSave.Save(Wallet.wallet); // Back/shade never reach OnApplicationPause(true)
+            PlayerPrefs.Save();
+            return;
+        }
+        if (slowing) StartSlowDown(); // the game-over slow-down was interrupted: carry on from the current speed
+    }
+
     void Awake() // Called before Start
     {
         if(current != null) Destroy((this));
@@ -61,9 +80,6 @@ public class GameManager : MonoBehaviour
         zombiePool.CreatePool(10);
         obstaclePool = new Pool(obstaclePrefabs);
         obstaclePool.CreatePool(10);
-        
-        telephonePolePool = new Pool(telephonePolePrefab);
-        telephonePolePool.CreatePool(6);
 
         NewGame();
     }
@@ -79,11 +95,9 @@ public class GameManager : MonoBehaviour
         // randomise spawning type/num based on difficulty
         
         zombieDistance += dist;
-        if(zombieDistance <= 0) SpawnZombie();
+        if(zombieDistance <= 0 && !BiomeManager.SpawnsBlocked) SpawnZombie(); // no spawns inside the biome-switch tunnel
         obstacleDistance += dist;
-        if(obstacleDistance <= 0) SpawnObstacle();
-        poleDistance += dist;
-        if(poleDistance <= 0) SpawnPole();
+        if(obstacleDistance <= 0 && !BiomeManager.SpawnsBlocked) SpawnObstacle();
 
         if (state == GameState.Playing) currentDistance -= dist; // the coast after a crash doesn't count, so the score matches the saved best
         if (state == GameState.Playing) // during GameOver the SlowDown routine owns currentSpeed
@@ -102,8 +116,8 @@ public class GameManager : MonoBehaviour
         // repair pickups are children of obstacles (ObstaclePickups), so the obstacle pool resets them too
         
         // reset values & difficulty
-        if (_cts != null){
-            _cts.Cancel(); _cts.Dispose(); _cts = null; } // completely reset the cancel token
+        CancelSlowDown(); // completely reset the cancel token
+        slowing = false;
 
         currentSpeed = baseSpeed = startSpeed;
         roadWidth = startWidth;
@@ -158,8 +172,9 @@ public class GameManager : MonoBehaviour
         LastRoundNewBest = HighScore.Submit((float)currentDistance);
 
         // immediately slow down scrolling
-        _cts = new CancellationTokenSource();
-        _ = SlowDown(_cts.Token); // assigns awaitable to var so the following code can continue
+        slowRate = currentSpeed / 5;
+        slowing = true;
+        if (!LifecycleGuard.IsPaused) StartSlowDown(); // if paused right now, OnPausedChanged(false) starts it
         
         // stop object spawning (might be dependent on scrolling anyway, TBD)
         
@@ -180,29 +195,37 @@ public class GameManager : MonoBehaviour
 
         Debug.Log("Game Over: " + cause);
     }
+    void StartSlowDown()
+    {
+        CancelSlowDown();
+        // linked to the app's exit token, so the loop also stops on quit
+        _cts = CancellationTokenSource.CreateLinkedTokenSource(Application.exitCancellationToken);
+        _ = SlowDown(_cts.Token); // assigns awaitable to var so the following code can continue
+    }
+
+    void CancelSlowDown()
+    {
+        if (_cts == null) return;
+        _cts.Cancel();
+        _cts.Dispose();
+        _cts = null;
+    }
+
     private async Awaitable SlowDown(CancellationToken cancellationToken)
     {
-        float rate = currentSpeed / 5;
-        Debug.Log("Slowing down");
-
-        while (currentSpeed < 0) // remember speed is stored in negatives
+        try
         {
-            if (cancellationToken.IsCancellationRequested) return;
+            while (currentSpeed < 0) // remember speed is stored in negatives
+            {
+                currentSpeed -= slowRate * Time.deltaTime;
+                if (currentSpeed > 0) currentSpeed = 0;
 
-            currentSpeed -= rate * Time.deltaTime;
-            if (currentSpeed > 0) currentSpeed = 0; 
-
-            // Pauses *only* this method until the next frame
-            await Awaitable.NextFrameAsync(cancellationToken);
+                // Pauses *only* this method until the next frame
+                await Awaitable.NextFrameAsync(cancellationToken);
+            }
+            slowing = false; // finished: never restarted by a later resume
         }
-        
-        if (_cts != null && _cts.Token == cancellationToken)
-        {
-            _cts.Dispose();
-            _cts = null; 
-        }
-
-        Debug.Log("The float has finally hit 0!");
+        catch (System.OperationCanceledException) { } // paused, new round, or quit: the expected path
     }
     
 
@@ -228,14 +251,6 @@ public class GameManager : MonoBehaviour
 
         // reset timer
         obstacleDistance = Random.Range(spawnDistanceRange.x, spawnDistanceRange.y);
-    }
-    
-    void SpawnPole()
-    {
-        telephonePolePool.spawn(new Vector3(-roadWidth/2 - 1, 0, 80), Quaternion.identity);
-        telephonePolePool.spawn(new Vector3(roadWidth/2 + 1, 0, 80), Quaternion.identity);
-        // reset timer
-        poleDistance = interPoleDistance;
     }
 }
 
