@@ -69,7 +69,7 @@ Smaller conflicts with the MDA:
 
 Unfinished lab steps as of 06-12-2026 (after the asset freeze), in week order. The output each lab expects is in brackets.
 
-- [ ] **Lab 10A Part C:** store screenshots (StoreShot + DebugShotButton). The asset freeze has passed, so this is ready to do.
+- [x] **Lab 10A Part C:** store screenshots (StoreShot + DebugShotButton). The asset freeze has passed, so this is ready to do.
 - [ ] **Lab 10B** (all parts, A–E) (`docs/store/critique-notes.md`):
   - [ ] A/B pairs
   - [ ] Three critique rounds
