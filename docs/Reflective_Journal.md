@@ -1,8 +1,19 @@
 ## Timeline of decisions
 (scope cuts, pivots, risks addressed).
 
+The final version of the game ended up alighning with the orignal MDA in most aspects. Below are the choices made to cut certain features, and when.
+
+### Cuts
+- TODO
+
+### Pivots and risks
+TODO Talk about when the pivots happened and why
+
+It's clear to me that many of these cuts came from a lack of persistent development throughout the semester. Had I been able to stay on course and doing the labs when they were assigned, I may have had a better final project. I'm still satisfied with the result, and learned a lot about game development with AI workflows.
+
 ## Technical deep-dives
 (one or two), for example pooling, async/await/Awaitables, frame pacing, save integrity.
+Pooling is one of the features in this product I'm proud of, having coded it myself entirely. I got to use my existing knowledge of Unity coding practices and techniques to make a Pool system that worked well for what I needed. The changes made to it by Claude in later commits were done to fit the requirements of the growing number of props, and were done so with my supervision.
 
 ## Performance story
 what you measured, what you changed, before/after metrics.
