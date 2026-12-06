@@ -76,12 +76,12 @@ Unfinished lab steps as of 06-12-2026 (after the asset freeze), in week order. T
   - [ ] Two revised assets
   - [x] Two-layer adaptive launcher icon (also needed for W12 checklist item 8)
   - [ ] Pack 3 survey check
-- [ ] **W11 Lab A** (all parts, A–E) (`docs/CA3/perf/`, `docs/CA3/qa/resume-tests.md`):
-  - [ ] A: Perfetto trace
-  - [ ] B: AGI capture of one heavy frame
-  - [ ] C: ResumeGuard on every timed Awaitable
-  - [ ] D: six-case resume matrix
-  - [ ] E: file the evidence
+- [x] **W11 Lab A** (all parts, A–E) (`docs/CA3/perf/`, `docs/CA3/qa/resume-tests.md`):
+  - [x] A: Perfetto trace
+  - [x] B: AGI capture of one heavy frame
+  - [x] C: ResumeGuard on every timed Awaitable
+  - [x] D: six-case resume matrix
+  - [x] E: file the evidence
 - [ ] **W11 Lab B** (all parts, A–E) (`docs/QA/`: `bugs.md`, `survey.md`, `performance.md`, `test-plan.md`):
   - [ ] A: export and tag the survey
   - [ ] B: ranked fix list
